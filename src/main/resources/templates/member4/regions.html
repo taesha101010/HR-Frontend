@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Member 4 | HR System</title>
+<link rel="stylesheet" th:href="@{/css/style.css}"><link rel="stylesheet" th:href="@{/css/member4.css}">
+<script th:src="@{/js/theme.js}" defer></script><script th:src="@{/js/member4/table-tools.js}" defer></script>
+</head><body><div th:replace="~{fragments/navbar :: navbar}"></div><main class="container">
+<div class="member4-breadcrumb"><a th:href="@{/}">Home</a> / <a th:href="@{/member4/regions}">Regions</a> / <span>Member 4</span></div>
+<div th:if="${success}" class="alert alert-success" th:text="${success}"></div><div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+<header class="page-header"><h1 class="page-title">Region Management</h1><p class="page-subtitle">Manage regions and explore their countries, locations and employees.</p></header>
+<section class="card"><div class="member4-toolbar"><h2>All Regions</h2><a class="btn btn-primary" th:href="@{/member4/regions/add}">+ Add Region</a></div>
+<div class="form-group"><label class="form-label" for="regionSearch">Search regions</label><input id="regionSearch" class="form-control" data-table-search="regionTable" placeholder="Search by ID or region name"></div>
+<div class="table-container"><table class="data-table" id="regionTable"><thead><tr><th>Region ID</th><th>Region Name</th><th>Actions</th></tr></thead><tbody>
+<tr th:each="r : ${regions}" data-row><td th:text="${r.regionId}"></td><td th:text="${r.regionName}"></td><td><div class="member4-actions"><a class="btn btn-secondary" th:href="@{/member4/regions/{id}(id=${r.regionId})}">View</a><a class="btn btn-primary" th:href="@{/member4/regions/{id}/edit(id=${r.regionId})}">Edit</a></div></td></tr>
+<tr th:if="${#lists.isEmpty(regions)}"><td colspan="3">No regions found.</td></tr></tbody></table></div><p class="member4-note" data-count="regionTable"></p><div class="member4-pagination" data-pagination="regionTable"></div></section>
+</main><div th:replace="~{fragments/footer :: footer}"></div></body></html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Country Management | HR System</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"><link rel="stylesheet" th:href="@{/css/member4.css}">
+    <script th:src="@{/js/theme.js}" defer></script><script th:src="@{/js/member4/table-tools.js}" defer></script>
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<main class="container">
+    <div class="member4-breadcrumb"><a th:href="@{/}">Home</a> / <a th:href="@{/member4/regions}">Regions</a> / <span>Country Management</span></div>
+    <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+    <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+    <header class="page-header">
+        <h1 class="page-title">Country Management</h1>
+        <p class="page-subtitle">Manage countries in <strong th:text="${region.regionName}"></strong>.</p>
+    </header>
+    <section class="card">
+        <div class="member4-toolbar">
+            <h2>Countries</h2>
+            <a class="btn btn-primary" th:href="@{/member4/regions/{id}/countries/add(id=${region.regionId})}">+ Add Country</a>
+        </div>
+        <div class="member4-filters">
+            <div class="form-group">
+                <label class="form-label" for="countrySearch">Search countries</label>
+                <input id="countrySearch" class="form-control" data-table-search="countryTable" placeholder="Search by country ID or name">
+            </div>
+        </div>
+        <div class="table-container">
+            <table class="data-table" id="countryTable">
+                <thead><tr><th>Country ID</th><th>Country Name</th><th>Location Count</th><th>Employee Count</th><th>Actions</th></tr></thead>
+                <tbody>
+                <tr th:each="c : ${countries}" data-row>
+                    <td th:text="${c.countryId}"></td>
+                    <td th:text="${c.countryName}"></td>
+                    <td th:text="${c.locations == null ? 0 : #lists.size(c.locations)}"></td>
+                    <td th:text="${employeeCounts.get(c.countryId)}"></td>
+                    <td><div class="member4-actions">
+                        <a class="btn btn-primary" th:href="@{/member4/regions/{id}/countries/{cid}/employees(id=${region.regionId},cid=${c.countryId})}">View Employees</a>
+                        <a class="btn btn-secondary" th:href="@{/member4/regions/{id}/countries/{cid}/edit(id=${region.regionId},cid=${c.countryId},countryName=${c.countryName})}">Edit Country</a>
+                    </div></td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(countries)}"><td colspan="5">No countries found in this region.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="member4-note" data-count="countryTable"></p>
+        <div class="member4-pagination" data-pagination="countryTable"></div>
+    </section>
+</main>
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body></html>

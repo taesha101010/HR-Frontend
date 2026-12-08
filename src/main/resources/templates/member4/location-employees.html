@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Location | HR System</title>
+<link rel="stylesheet" th:href="@{/css/style.css}"><link rel="stylesheet" th:href="@{/css/member4.css}">
+<script th:src="@{/js/theme.js}" defer></script><script th:src="@{/js/member4/table-tools.js}" defer></script>
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<main class="container">
+    <div class="member4-breadcrumb"><a th:href="@{/}">Home</a> / <a th:href="@{/member4/regions}">Regions</a> / <a th:href="@{/member4/regions/{id}/locations(id=${region.regionId})}">Location</a> / <span>Employees</span></div>
+    <header class="page-header">
+        <h1 class="page-title">Location Employees</h1>
+        <p class="page-subtitle">${location.city}</p>
+    </header>
+    <section class="card">
+        <div class="member4-toolbar"><h2>Employees</h2><span class="member4-note" th:text="${employees.size() + ' employee(s)'}"></span></div>
+        <div class="member4-filters"><div class="form-group">
+            <label class="form-label" for="employeeSearch">Search employees</label>
+            <input id="employeeSearch" class="form-control" data-table-search="locationEmployeesTable" placeholder="Search by employee ID or name">
+        </div></div>
+        <div class="table-container">
+            <table class="data-table" id="locationEmployeesTable">
+                <thead><tr><th>Employee ID</th><th>Employee Name</th><th>Email</th><th>Job Title</th><th>City</th></tr></thead>
+                <tbody>
+                <tr th:each="e : ${employees}" data-row>
+                    <td th:text="${e.employeeId}"></td><td th:text="${e.fullName()}"></td>
+                    <td th:text="${e.email}"></td><td th:text="${e.jobTitle}"></td><td th:text="${e.city}"></td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(employees)}"><td colspan="5">No employees found.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="member4-note" data-count="locationEmployeesTable"></p>
+        <div class="member4-pagination" data-pagination="locationEmployeesTable"></div>
+        <div class="form-actions"><a class="btn btn-secondary" th:href="@{/member4/regions/{id}/locations(id=${region.regionId})}">Back</a></div>
+    </section>
+</main>
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body></html>
