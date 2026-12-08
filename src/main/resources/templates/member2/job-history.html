@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Employee Job History | HR System</title>
+<link rel="stylesheet" th:href="@{/css/style.css}">
+<link rel="stylesheet" th:href="@{/css/member2.css}">
+<script th:src="@{/js/theme.js}" defer></script>
+</head><body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<main class="container m2">
+<div class="m2-breadcrumb"><a th:href="@{/}">Home</a> / <a th:href="@{/member2}">Employees</a> / Job history</div>
+<header class="m2-header"><div><p class="m2-eyebrow">MEMBER 2 · CAREER RECORDS</p><h1 class="page-title">Employee Job History</h1><p class="page-subtitle">Previous job assignments and departments.</p></div><a class="btn btn-secondary" th:href="@{/member2}">Back to Employees</a></header>
+<div class="alert alert-danger" role="alert" th:if="${error != null}" th:text="${error}"></div>
+<section class="card" th:if="${employee != null}"><h2 th:text="${employee.fullName}"></h2><dl class="m2-details"><div><dt>Current job</dt><dd th:text="${employee.jobTitle}"></dd></div><div><dt>Department</dt><dd th:text="${employee.departmentName ?: '—'}"></dd></div><div><dt>Manager</dt><dd th:text="${employee.managerName ?: '—'}"></dd></div><div><dt>Email</dt><dd th:text="${employee.email}"></dd></div><div><dt>Hire date</dt><dd th:text="${employee.hireDate}"></dd></div><div><dt>Phone</dt><dd th:text="${employee.phoneNumber ?: '—'}"></dd></div><div><dt>Salary</dt><dd th:text="${employee.salary ?: '—'}"></dd></div><div><dt>Commission</dt><dd th:text="${employee.commissionPct ?: '—'}"></dd></div></dl><a class="btn btn-secondary" th:href="@{/member2/{id}/edit(id=${id})}">Edit Employee</a></section>
+<section th:if="${data != null}"><div class="m2-summary"><strong th:text="|${data.totalElements} history records|"></strong><form class="m2-inline" method="get" th:action="@{/member2/{id}/job-history(id=${id})}"><label for="historySize">Rows per page</label><select id="historySize" class="form-control" name="size"><option th:each="n : ${ {5,10,20,50,100} }" th:value="${n}" th:text="${n}" th:selected="${n == size}"></option></select><input type="hidden" name="page" value="0"><button class="btn btn-secondary">Apply</button></form></div>
+<div class="table-container"><table class="data-table"><thead><tr><th>Sr. No.</th><th>Start date</th><th>End date</th><th>Job title</th><th>Department</th></tr></thead><tbody><tr th:each="h : ${data.content}"><td th:text="${h.srNo}"></td><td th:text="${h.startDate}"></td><td th:text="${h.endDate}"></td><td th:text="${h.jobTitle}"></td><td th:text="${h.departmentName ?: '—'}"></td></tr><tr th:if="${#lists.isEmpty(data.content)}"><td colspan="5" class="m2-empty">No job history records on this page.</td></tr></tbody></table></div>
+<nav class="m2-pagination" aria-label="Job history pages"><span th:text="|Page ${data.totalPages == 0 ? 0 : data.page + 1} of ${data.totalPages}|"></span><div class="m2-actions"><a class="btn btn-secondary" th:if="${data.page > 0}" th:href="@{/member2/{id}/job-history(id=${id},page=${data.page - 1},size=${data.size})}">Previous</a><a class="btn btn-secondary" th:if="${data.page + 1 < data.totalPages}" th:href="@{/member2/{id}/job-history(id=${id},page=${data.page + 1},size=${data.size})}">Next</a></div></nav></section>
+
+</main><div th:replace="~{fragments/footer :: footer}"></div>
+</body></html>

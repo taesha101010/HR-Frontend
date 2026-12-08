@@ -1,10 +1,373 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Department Directory | HR Management</title>
+
+    <!-- Shared stylesheet -->
+    <link rel="stylesheet"
+          th:href="@{/css/style.css}">
+
+    <!-- Department-specific stylesheet -->
+    <link rel="stylesheet"
+          th:href="@{/css/member1.css}">
+
+    <!-- Shared theme functionality -->
+    <script th:src="@{/js/theme.js}" defer></script>
+
+    <!-- Department frontend interactions -->
+    <script th:src="@{/js/member1.js}" defer></script>
 </head>
-<body>
+
+<body data-member1-page="departments">
+
+<!-- Shared Navigation -->
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<main class="container department-container">
+
+    <!-- Breadcrumb -->
+    <nav class="department-breadcrumb"
+         aria-label="Breadcrumb">
+
+        <a th:href="@{/}">
+            Home
+        </a>
+
+        <span aria-hidden="true">/</span>
+
+        <span aria-current="page">
+            Department Management
+        </span>
+
+    </nav>
+
+    <!-- Page Heading -->
+    <header class="department-header">
+
+        <div class="department-heading">
+
+            <div class="department-eyebrow">
+                ORGANIZATION MANAGEMENT
+            </div>
+
+            <h1 class="page-title">
+                Department Directory
+            </h1>
+
+            <p class="page-subtitle">
+                Explore your organization's departments,
+                manage department records, and view
+                their assigned employees.
+            </p>
+
+        </div>
+
+        <a th:href="@{/member1/add}"
+           class="btn btn-primary department-add-btn">
+
+            <span aria-hidden="true">+</span>
+            Add Department
+
+        </a>
+
+    </header>
+
+    <!-- Summary Cards -->
+    <section class="department-stats"
+             aria-label="Department overview">
+
+        <article class="department-stat-card">
+
+            <div class="stat-icon"
+                 aria-hidden="true">
+                ◈
+            </div>
+
+            <div class="stat-details">
+
+                <p class="stat-label">
+                    Total Departments
+                </p>
+
+                <h2 class="stat-value"
+                    id="departmentTotal">
+                    —
+                </h2>
+
+                <p class="stat-description">
+                    Registered departments
+                </p>
+
+            </div>
+
+        </article>
+
+        <article class="department-stat-card">
+
+            <div class="stat-icon"
+                 aria-hidden="true">
+                ⌕
+            </div>
+
+            <div class="stat-details">
+
+                <p class="stat-label">
+                    Search Results
+                </p>
+
+                <h2 class="stat-value"
+                    id="departmentMatches">
+                    —
+                </h2>
+
+                <p class="stat-description">
+                    Matching departments
+                </p>
+
+            </div>
+
+        </article>
+
+        <article class="department-stat-card">
+
+            <div class="stat-icon"
+                 aria-hidden="true">
+                ▦
+            </div>
+
+            <div class="stat-details">
+
+                <p class="stat-label">
+                    Records Per Page
+                </p>
+
+                <h2 class="stat-value"
+                    id="departmentPageSize">
+                    5
+                </h2>
+
+                <p class="stat-description">
+                    Easy-to-browse directory
+                </p>
+
+            </div>
+
+        </article>
+
+    </section>
+
+    <!-- Backend error passed through redirect -->
+    <div class="alert alert-danger"
+         th:if="${error != null}"
+         th:text="${error}"
+         role="alert">
+    </div>
+
+    <!-- Client-side feedback -->
+    <div id="departmentAlert"
+         class="department-alert"
+         role="alert"
+         hidden>
+    </div>
+
+    <!-- Main Directory Panel -->
+    <section class="department-directory card"
+             aria-labelledby="directoryHeading">
+
+        <!-- Table Toolbar -->
+        <div class="department-toolbar">
+
+            <div class="department-toolbar-heading">
+
+                <h2 id="directoryHeading">
+                    All Departments
+                </h2>
+
+                <p>
+                    Find and manage department
+                    information in one place.
+                </p>
+
+            </div>
+
+            <!-- Search -->
+            <div class="department-search-wrapper">
+
+                <label for="departmentSearch"
+                       class="sr-only">
+                    Search departments
+                </label>
+
+                <span class="department-search-icon"
+                      aria-hidden="true">
+                    ⌕
+                </span>
+
+                <input
+                        type="search"
+                        id="departmentSearch"
+                        class="form-control department-search"
+                        placeholder="Search departments..."
+                        autocomplete="off"
+                        maxlength="30"
+                        aria-controls="departmentTableBody">
+
+                <button
+                        type="button"
+                        id="departmentClearSearch"
+                        class="department-clear-search"
+                        aria-label="Clear department search"
+                        hidden>
+                    ×
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- Table -->
+        <div class="table-container department-table-wrapper">
+
+            <table class="data-table department-table">
+
+                <thead>
+                <tr>
+                    <th scope="col">
+                        Department
+                    </th>
+
+                    <th scope="col">
+                        Department Manager
+                    </th>
+
+                    <th scope="col">
+                        Location
+                    </th>
+
+                    <th scope="col"
+                        class="department-action-heading">
+                        Actions
+                    </th>
+                </tr>
+                </thead>
+
+                <!-- Populated by member1.js -->
+                <tbody id="departmentTableBody">
+
+                <tr>
+                    <td colspan="4"
+                        class="department-loading-cell">
+
+                        <div class="department-loading"
+                             role="status">
+
+                            <span class="department-spinner"
+                                  aria-hidden="true">
+                            </span>
+
+                            <span>
+                                Loading departments...
+                            </span>
+
+                        </div>
+
+                    </td>
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- Empty State -->
+        <div id="departmentEmptyState"
+             class="department-empty-state"
+             hidden>
+
+            <div class="department-empty-icon"
+                 aria-hidden="true">
+                ⌕
+            </div>
+
+            <h3>
+                No departments found
+            </h3>
+
+            <p>
+                Try changing your search or
+                browse all departments.
+            </p>
+
+            <button
+                    type="button"
+                    id="departmentResetSearch"
+                    class="btn btn-secondary">
+                Clear Search
+            </button>
+
+        </div>
+
+        <!-- Pagination Footer -->
+        <div class="department-table-footer">
+
+            <div class="department-results-info"
+                 id="departmentResultsInfo"
+                 aria-live="polite">
+
+                Loading department records...
+
+            </div>
+
+            <nav aria-label="Department pagination">
+
+                <div id="departmentPagination"
+                     class="department-pagination">
+
+                    <!-- Buttons generated by member1.js -->
+
+                </div>
+
+            </nav>
+
+        </div>
+
+    </section>
+
+    <!-- Quick Navigation -->
+    <section class="department-help-card">
+
+        <div>
+
+            <h3>
+                Manage your organization efficiently
+            </h3>
+
+            <p>
+                Add a new department, update existing
+                department information, or explore
+                employees assigned to each department.
+            </p>
+
+        </div>
+
+        <a th:href="@{/member1/add}"
+           class="btn btn-secondary">
+            Create Department
+        </a>
+
+    </section>
+
+</main>
+
+<!-- Shared Footer -->
+<div th:replace="~{fragments/footer :: footer}"></div>
 
 </body>
 </html>

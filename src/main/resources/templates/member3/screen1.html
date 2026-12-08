@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HR | Employee Manager</title>
+<link rel="stylesheet" th:href="@{/css/style.css}">
+<link rel="stylesheet" th:href="@{/css/member3.css}">
+<script th:src="@{/js/theme.js}" defer>
+</script>
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}">
+</div>
+<main class="container member3">
+<a class="back" th:href="@{/}">← Home</a>
+<header class="page-header">
+<h1 class="page-title">Employee &amp; Manager Relationships</h1>
+<p class="page-subtitle">View employees, direct reports and reporting managers.</p>
+</header>
+<div th:if="${error != null}" class="alert alert-danger" th:text="${error}" role="alert">
+</div>
+<div th:if="${success != null}" class="alert alert-success" th:text="${success}" role="status">
+</div>
+<form class="toolbar" th:action="@{/member3}" method="get">
+<input class="form-control" name="search" th:value="${search}" placeholder="Search by name or email" aria-label="Search employees">
+<select class="form-control" name="size" aria-label="Records per page">
+<option value="5" th:selected="${size == 5}">5 per page</option>
+<option value="10" th:selected="${size == 10}">10 per page</option>
+<option value="20" th:selected="${size == 20}">20 per page</option>
+<option value="50" th:selected="${size == 50}">50 per page</option>
+<option value="100" th:selected="${size == 100}">100 per page</option>
+</select>
+<button class="btn btn-primary">Search</button>
+<a class="btn btn-secondary" th:href="@{/member3}">Clear</a>
+</form>
+<section th:if="${data != null}">
+<p class="summary" th:text="${data.totalElements + ' employees found'}">
+</p>
+<div class="table-container">
+<table class="data-table">
+<thead>
+<tr>
+<th>ID</th>
+<th>Employee Name</th>
+<th>Email</th>
+<th>Department</th>
+<th>Reporting Manager</th>
+<th>Direct Reports</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody>
+<tr th:each="e : ${data.content}">
+<td th:text="${e.employeeId}">
+</td>
+<td>
+<a class="employee-link" th:href="@{/member3/{id}(id=${e.employeeId})}" th:text="${e.employeeName}">
+</a>
+</td>
+<td th:text="${e.email}">
+</td>
+<td th:text="${e.department ?: '—'}">
+</td>
+<td th:text="${e.managerName ?: 'No manager'}">
+</td>
+<td>
+<span class="count" th:text="${e.reportCount}">
+</span>
+</td>
+<td>
+<div class="actions">
+<a class="btn btn-secondary" th:href="@{/member3/{id}(id=${e.employeeId})}">View</a>
+<a class="btn btn-primary" th:href="@{/member3/{id}/edit(id=${e.employeeId})}">Edit</a>
+</div>
+</td>
+</tr>
+<tr th:if="${#lists.isEmpty(data.content)}">
+<td colspan="7">No employees found.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<nav class="pagination" aria-label="Employee pages">
+<a th:if="${!data.first}" class="btn btn-secondary" th:href="@{/member3(page=${data.page - 1},size=${size},search=${search})}">← Previous</a>
+<span th:if="${data.first}" class="btn disabled">← Previous</span>
+<span th:text="${'Page ' + (data.totalPages == 0 ? 0 : data.page + 1) + ' of ' + data.totalPages}">
+</span>
+<a th:if="${!data.last}" class="btn btn-secondary" th:href="@{/member3(page=${data.page + 1},size=${size},search=${search})}">Next →</a>
+<span th:if="${data.last}" class="btn disabled">Next →</span>
+</nav>
+</section>
+</main>
+<div th:replace="~{fragments/footer :: footer}">
+</div>
+</body>
+</html>
