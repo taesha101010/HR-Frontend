@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HR | Employee Manager</title>
+<link rel="stylesheet" th:href="@{/css/style.css}">
+<link rel="stylesheet" th:href="@{/css/member3.css}">
+<script th:src="@{/js/theme.js}" defer>
+</script>
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}">
+</div>
+<main class="container member3">
+<a class="back" th:href="@{/member3/{id}(id=${employee.employeeId})}">← Employee details</a>
+<header class="page-header">
+<h1 class="page-title">Edit Reporting Manager</h1>
+<p class="page-subtitle">Assign or remove the employee's reporting manager.</p>
+</header>
+<div th:if="${error != null}" class="alert alert-danger" th:text="${error}" role="alert">
+</div>
+<div th:if="${success != null}" class="alert alert-success" th:text="${success}" role="status">
+</div>
+<section class="card edit-card">
+<h2 th:text="${employee.employeeName}">
+</h2>
+<p th:text="${employee.email}">
+</p>
+<div class="details">
+<div>
+<small>Employee ID</small>
+<strong th:text="${employee.employeeId}">
+</strong>
+</div>
+<div>
+<small>Current manager</small>
+<strong th:text="${employee.managerName ?: 'No manager'}">
+</strong>
+</div>
+</div>
+<form method="post" th:action="@{/member3/{id}/edit(id=${employee.employeeId})}">
+<div class="form-group">
+<label class="form-label" for="managerId">Select reporting manager</label>
+<select class="form-control" id="managerId" name="managerId">
+<option value="" th:selected="${employee.managerId == null}">No manager (remove assignment)</option>
+<option th:each="m : ${managers}" th:value="${m.employeeId}" th:text="${m.employeeName + ' (' + m.employeeId + ')'}" th:selected="${employee.managerId != null and m.employeeId.compareTo(employee.managerId) == 0}">
+</option>
+</select>
+</div>
+<p class="page-subtitle">Only eligible managers are listed. Saving changes updates the backend database.</p>
+<div class="form-actions">
+<button class="btn btn-primary" type="submit">Save Changes</button>
+<a class="btn btn-secondary" th:href="@{/member3/{id}(id=${employee.employeeId})}">Cancel</a>
+</div>
+</form>
+</section>
+</main>
+<div th:replace="~{fragments/footer :: footer}">
+</div>
+</body>
+</html>

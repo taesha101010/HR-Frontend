@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HR | Employee Manager</title>
+<link rel="stylesheet" th:href="@{/css/style.css}">
+<link rel="stylesheet" th:href="@{/css/member3.css}">
+<script th:src="@{/js/theme.js}" defer>
+</script>
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}">
+</div>
+<main class="container member3">
+<a class="back" th:href="@{/member3}">← All employees</a>
+<header class="page-header">
+<h1 class="page-title">Employee Details</h1>
+<p class="page-subtitle">Employee and manager relationships</p>
+</header>
+<section class="card">
+<h2 th:text="${employee.employeeName}">
+</h2>
+<div class="details">
+<div>
+<small>Employee ID</small>
+<strong th:text="${employee.employeeId}">
+</strong>
+</div>
+<div>
+<small>Email</small>
+<strong th:text="${employee.email}">
+</strong>
+</div>
+<div>
+<small>Department</small>
+<strong th:text="${employee.department ?: '—'}">
+</strong>
+</div>
+<div>
+<small>Reporting manager</small>
+<strong th:text="${employee.managerName ?: 'No manager'}">
+</strong>
+</div>
+<div>
+<small>Direct reports</small>
+<strong th:text="${employee.reportCount}">
+</strong>
+</div>
+</div>
+<a class="btn btn-primary" th:href="@{/member3/{id}/edit(id=${employee.employeeId})}">Edit Manager</a>
+</section>
+<section class="relationship" th:if="${!#lists.isEmpty(reports)}">
+<h2>Associated Employees</h2>
+<p class="page-subtitle">Employees directly reporting to this manager.</p>
+<div class="table-container">
+<table class="data-table">
+<thead>
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Email</th>
+<th>Department</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr th:each="e : ${reports}">
+<td th:text="${e.employeeId}">
+</td>
+<td th:text="${e.employeeName}">
+</td>
+<td th:text="${e.email}">
+</td>
+<td th:text="${e.department ?: '—'}">
+</td>
+<td>
+<a class="btn btn-secondary" th:href="@{/member3/{id}(id=${e.employeeId})}">View</a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section class="relationship" th:if="${#lists.isEmpty(reports)}">
+<h2>Reporting Manager</h2>
+<p class="page-subtitle">This employee has no direct reports.</p>
+<div class="card" th:if="${manager != null}">
+<h3 th:text="${manager.employeeName}">
+</h3>
+<p th:text="${manager.email}">
+</p>
+<p th:text="${manager.department ?: '—'}">
+</p>
+<a class="btn btn-secondary" th:href="@{/member3/{id}(id=${manager.employeeId})}">View Manager</a>
+</div>
+<div class="card" th:if="${manager == null}">No reporting manager assigned.</div>
+</section>
+</main>
+<div th:replace="~{fragments/footer :: footer}">
+</div>
+</body>
+</html>
