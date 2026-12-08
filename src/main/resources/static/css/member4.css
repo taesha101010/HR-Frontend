@@ -34,3 +34,23 @@
     background-color: var(--primary);
     color: #fff;
 }
+
+
+/* Member 4 dropdown styling */
+.member4-filters select.form-control {
+    background-color: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    color-scheme: dark;
+}
+
+.member4-filters select.form-control option {
+    background-color: #292929 !important;
+    color: #ffffff !important;
+}
+
+.member4-filters select.form-control:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(128, 60, 220, 0.2);
+}
