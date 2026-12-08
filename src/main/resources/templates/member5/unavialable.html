@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      th:attr="data-theme=${theme}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>HR | SYSTEM</title>
+
+    <link rel="stylesheet" th:href="@{/css/member5.css}">
+</head>
+
+<body>
+
+<!-- Header and navigation -->
+<header>
+    <div class="bar">
+        <a class="brand" th:href="@{/}">
+            HR <span class="brand-divider">|</span> SYSTEM
+        </a>
+
+        <nav>
+            <a class="btn" th:href="@{/}">Landing Page</a>
+            <a class="btn" th:href="@{/member5}">Ankit Module</a>
+
+            <form method="post" th:action="@{/member5/theme}">
+                <button class="btn">Toggle theme</button>
+            </form>
+        </nav>
+    </div>
+</header>
+
+<!-- Module navigation -->
+<div class="navstrip">
+    <nav class="bar tabs">
+        <a th:href="@{/}">Landing Page</a>
+        <a th:href="@{/member5}">Jobs List</a>
+        <span>Job Details</span>
+        <span>Assigned Employees</span>
+        <span>Employee Details</span>
+    </nav>
+</div>
+
+<main>
+
+    <!-- Success and error messages -->
+    <div class="alert success"
+         th:if="${success}"
+         th:text="${success}">
+    </div>
+
+    <div class="alert error"
+         th:if="${error}"
+         th:text="${error}">
+    </div>
+
+    <!-- Backend unavailable message -->
+    <h1>Backend unavailable</h1>
+
+    <p>Start HR-Backend and retry.</p>
+
+    <a class="btn primary" th:href="@{/member5}">
+        Retry
+    </a>
+
+</main>
+
+<footer>
+    Human Resource Management System •
+    Spring Boot + Thymeleaf + MySQL •
+    Ankit Raj : Jobs → Employees
+</footer>
+
+</body>
+</html>
