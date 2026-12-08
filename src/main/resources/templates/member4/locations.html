@@ -1,53 +1,137 @@
+
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Location Management | HR System</title>
-    <link rel="stylesheet" th:href="@{/css/style.css}"><link rel="stylesheet" th:href="@{/css/member4.css}">
-    <script th:src="@{/js/theme.js}" defer></script><script th:src="@{/js/member4/table-tools.js}" defer></script>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/member4.css}">
+
+    <script th:src="@{/js/theme.js}" defer></script>
+    <script th:src="@{/js/member4/table-tools.js}" defer></script>
 </head>
+
 <body>
+
 <div th:replace="~{fragments/navbar :: navbar}"></div>
+
 <main class="container">
-    <div class="member4-breadcrumb"><a th:href="@{/}">Home</a> / <a th:href="@{/member4/regions}">Regions</a> / <span>Location Management</span></div>
+
+    <div class="member4-breadcrumb">
+        <a th:href="@{/}">Home</a> /
+        <a th:href="@{/member4/regions}">Regions</a> /
+        <span>Location Management</span>
+    </div>
+
     <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
     <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
     <header class="page-header">
         <h1 class="page-title">Location Management</h1>
-        <p class="page-subtitle">Manage locations in <strong th:text="${region.regionName}"></strong>.</p>
+        <p class="page-subtitle">
+            Manage locations in
+            <strong th:text="${region.regionName}"></strong>.
+        </p>
     </header>
+
     <section class="card">
+
         <div class="member4-toolbar">
             <h2>Locations</h2>
-            <a class="btn btn-primary" th:href="@{/member4/regions/{id}/locations/add(id=${region.regionId})}">+ Add Location</a>
+
+            <a class="btn btn-primary"
+               th:href="@{/member4/regions/{id}/locations/add(id=${region.regionId})}">
+                + Add Location
+            </a>
         </div>
+
         <div class="member4-filters">
             <div class="form-group">
-                <label class="form-label" for="locationSearch">Search locations</label>
-                <input id="locationSearch" class="form-control" data-table-search="locationTable" placeholder="Search by ID, city or country">
+
+                <label class="form-label" for="locationSearch">
+                    Filter by Country
+                </label>
+
+                <select id="locationSearch"
+                        class="form-control"
+                        data-table-filter="locationTable">
+
+                    <option value="">All Countries</option>
+
+                    <option th:each="country : ${#sets.toSet(locationCountryNames.values())}"
+                            th:value="${country}"
+                            th:text="${country}">
+                    </option>
+
+                </select>
+
             </div>
         </div>
+
         <div class="table-container">
+
             <table class="data-table" id="locationTable">
-                <thead><tr><th>Location ID</th><th>City</th><th>Country</th><th>Employee Count</th><th>Actions</th></tr></thead>
-                <tbody>
-                <tr th:each="l : ${locations}" data-row>
-                    <td th:text="${l.locationId}"></td>
-                    <td th:text="${l.city}"></td>
-                    <td th:text="${locationCountryNames.get(l.locationId)}"></td>
-                    <td th:text="${employeeCounts.get(l.locationId)}"></td>
-                    <td><div class="member4-actions">
-                        <a class="btn btn-primary" th:href="@{/member4/regions/{id}/locations/{lid}/employees(id=${region.regionId},lid=${l.locationId})}">View Employees</a>
-                        <a class="btn btn-secondary" th:href="@{/member4/regions/{id}/locations/{lid}/edit(id=${region.regionId},lid=${l.locationId})}">Edit Location</a>
-                    </div></td>
+
+                <thead>
+                <tr>
+                    <th>Location ID</th>
+                    <th>City</th>
+                    <th>Country</th>
+                    <th>Employee Count</th>
+                    <th>Actions</th>
                 </tr>
-                <tr th:if="${#lists.isEmpty(locations)}"><td colspan="5">No locations found in this region.</td></tr>
+                </thead>
+
+                <tbody>
+
+                <tr th:each="l : ${locations}" data-row>
+
+                    <td th:text="${l.locationId}"></td>
+
+                    <td th:text="${l.city}"></td>
+
+                    <td th:text="${locationCountryNames.get(l.locationId)}"></td>
+
+                    <td th:text="${employeeCounts.get(l.locationId)}"></td>
+
+                    <td>
+                        <div class="member4-actions">
+
+                            <a class="btn btn-primary"
+                               th:href="@{/member4/regions/{id}/locations/{lid}/employees(id=${region.regionId},lid=${l.locationId})}">
+                                View Employees
+                            </a>
+
+                            <a class="btn btn-secondary"
+                               th:href="@{/member4/regions/{id}/locations/{lid}/edit(id=${region.regionId},lid=${l.locationId})}">
+                                Edit Location
+                            </a>
+
+                        </div>
+                    </td>
+
+                </tr>
+
+                <tr th:if="${#lists.isEmpty(locations)}">
+                    <td colspan="5">No locations found in this region.</td>
+                </tr>
+
                 </tbody>
             </table>
+
         </div>
+
         <p class="member4-note" data-count="locationTable"></p>
+
         <div class="member4-pagination" data-pagination="locationTable"></div>
+
     </section>
+
 </main>
+
 <div th:replace="~{fragments/footer :: footer}"></div>
-</body></html>
+
+</body>
+</html>
