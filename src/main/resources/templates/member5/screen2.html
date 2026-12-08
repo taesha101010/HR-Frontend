@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      th:attr="data-theme=${theme}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>HR | SYSTEM</title>
+
+    <link rel="stylesheet" th:href="@{/css/member5.css}">
+</head>
+
+<body>
+
+<!-- Header and navigation -->
+<header>
+    <div class="bar">
+        <a class="brand" th:href="@{/}">
+            HR <span class="brand-divider">|</span> SYSTEM
+        </a>
+
+        <nav>
+            <a class="btn" th:href="@{/}">Landing Page</a>
+            <a class="btn" th:href="@{/member5}">Ankit Module</a>
+
+            <form method="post" th:action="@{/member5/theme}">
+                <button class="btn">Toggle theme</button>
+            </form>
+        </nav>
+    </div>
+</header>
+
+<!-- Module navigation -->
+<div class="navstrip">
+    <nav class="bar tabs">
+        <a th:href="@{/}">Landing Page</a>
+        <a th:href="@{/member5}">Jobs List</a>
+
+        <a class="active"
+           th:href="@{/member5/jobs/{id}(id=${job.jobId})}">
+            Job Details
+        </a>
+
+        <a th:href="@{/member5/jobs/{id}/employees(id=${job.jobId})}">
+            Assigned Employees
+        </a>
+
+        <span>Employee Details</span>
+    </nav>
+</div>
+
+<main>
+
+    <!-- Success and error messages -->
+    <div class="alert success"
+         th:if="${success}"
+         th:text="${success}">
+    </div>
+
+    <div class="alert error"
+         th:if="${error}"
+         th:text="${error}">
+    </div>
+
+    <div class="crumb">
+        <a th:href="@{/}">Landing Page</a> /
+        <a th:href="@{/member5}">Jobs List</a> /
+        Screen 2: Job Details
+    </div>
+
+    <div class="heading">
+        <h1>▤ Job Details</h1>
+
+        <a class="btn outline" th:href="@{/member5}">
+            ← Back to Jobs
+        </a>
+    </div>
+
+    <!-- Selected job information -->
+    <section class="panel">
+
+        <div class="cardhead">
+            <div>
+                <h2 th:text="${job.jobTitle}"></h2>
+                <p>Master Record Summary</p>
+            </div>
+
+            <span class="badge"
+                  th:text="${count == 1
+                          ? '1 Assigned Employee'
+                          : count + ' Assigned Employees'}">
+            </span>
+        </div>
+
+        <div class="fields">
+
+            <!-- Job identification -->
+            <div class="field">
+                <small>JOB ID</small>
+
+                <strong class="accent"
+                        th:text="${job.jobId}">
+                </strong>
+            </div>
+
+            <div class="field">
+                <small>JOB TITLE</small>
+
+                <strong th:text="${job.jobTitle}">
+                </strong>
+            </div>
+
+            <div class="field">
+                <small>MINIMUM SALARY</small>
+
+                <strong class="salary"
+                        th:text="${job.minSalary == null
+                                ? '—'
+                                : '$' + #numbers.formatDecimal(job.minSalary, 1, 'COMMA', 2, 'POINT')}">
+                </strong>
+            </div>
+
+            <div class="field">
+                <small>MAXIMUM SALARY</small>
+
+                <strong class="salary"
+                        th:text="${job.maxSalary == null
+                                ? '—'
+                                : '$' + #numbers.formatDecimal(job.maxSalary, 1, 'COMMA', 2, 'POINT')}">
+                </strong>
+            </div>
+
+            <div class="field">
+                <small>ASSIGNED EMPLOYEES</small>
+
+                <strong th:text="${count}">
+                </strong>
+            </div>
+
+        </div>
+
+        <div class="cardfoot">
+
+            <a class="btn outline" th:href="@{/member5}">
+                ← Back to Jobs
+            </a>
+
+            <nav>
+                <a class="btn yellow" href="#edit">
+                    ✎ Edit Job
+                </a>
+
+                <a class="btn primary"
+                   th:href="@{/member5/jobs/{id}/employees(id=${job.jobId})}"
+                   th:text="|View Employees (${count})|">
+                </a>
+            </nav>
+
+        </div>
+
+    </section>
+
+    <!-- Edit Job modal -->
+    <section class="overlay" id="edit">
+
+        <div class="modal">
+
+            <div class="modalhead">
+                <h2>Update Job</h2>
+                <a href="#" aria-label="Close">×</a>
+            </div>
+
+            <form method="post" th:action="@{/member5/save}">
+
+                <input type="hidden" name="update" value="true">
+                <input type="hidden" name="detail" value="true">
+
+                <!-- Job ID cannot be edited through this form -->
+                <input type="hidden"
+                       name="jobId"
+                       th:value="${job.jobId}">
+
+                <label>
+                    Job Title
+
+                    <input name="jobTitle"
+                           type="text"
+                           maxlength="35"
+                           required
+                           th:value="${job.jobTitle}">
+                </label>
+
+                <label>
+                    Minimum Salary
+
+                    <input name="minSalary"
+                           type="number"
+                           min="0"
+                           max="999999"
+                           step="1"
+                           th:value="${job.minSalary}">
+                </label>
+
+                <label>
+                    Maximum Salary
+
+                    <input name="maxSalary"
+                           type="number"
+                           min="0"
+                           max="999999"
+                           step="1"
+                           th:value="${job.maxSalary}">
+                </label>
+
+                <div class="formactions">
+                    <a class="btn outline" href="#">
+                        Cancel
+                    </a>
+
+                    <button class="btn yellow">
+                        Update Job
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    Human Resource Management System •
+    Spring Boot + Thymeleaf + MySQL •
+    Ankit Raj : Jobs → Employees
+</footer>
+
+</body>
+</html>
