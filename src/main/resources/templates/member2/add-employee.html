@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add Employee | HR System</title>
+<link rel="stylesheet" th:href="@{/css/style.css}">
+<link rel="stylesheet" th:href="@{/css/member2.css}">
+<script th:src="@{/js/theme.js}" defer></script>
+</head><body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<main class="container m2"><div class="m2-breadcrumb"><a th:href="@{/}">Home</a> / <a th:href="@{/member2}">Employees</a> / Add Employee</div><header class="m2-header"><div><p class="m2-eyebrow">MEMBER 2 · EMPLOYEE MANAGEMENT</p><h1 class="page-title">Add Employee</h1><p class="page-subtitle">Create a new employee record.</p></div></header><div th:replace="~{member2/employee-form :: employeeForm}"></div>
+</main><div th:replace="~{fragments/footer :: footer}"></div>
+</body></html>
