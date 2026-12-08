@@ -1,10 +1,391 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Add Department | HR Management</title>
+
+    <!-- Shared application styling -->
+    <link rel="stylesheet"
+          th:href="@{/css/style.css}">
+
+    <!-- Department module styling -->
+    <link rel="stylesheet"
+          th:href="@{/css/member1.css}">
+
+    <!-- Shared theme support -->
+    <script th:src="@{/js/theme.js}" defer></script>
+
+    <!-- Department module functionality -->
+    <script th:src="@{/js/member1.js}" defer></script>
 </head>
-<body>
+
+<body data-member1-page="add">
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<main class="container department-container">
+
+    <!-- Breadcrumb navigation -->
+    <nav class="department-breadcrumb"
+         aria-label="Breadcrumb">
+
+        <a th:href="@{/}">
+            Home
+        </a>
+
+        <span aria-hidden="true">/</span>
+
+        <a th:href="@{/member1}">
+            Departments
+        </a>
+
+        <span aria-hidden="true">/</span>
+
+        <span aria-current="page">
+            Add Department
+        </span>
+
+    </nav>
+
+    <!-- Page heading -->
+    <header class="department-header">
+
+        <div class="department-heading">
+
+            <div class="department-eyebrow">
+                DEPARTMENT MANAGEMENT
+            </div>
+
+            <h1 class="page-title">
+                Create Department
+            </h1>
+
+            <p class="page-subtitle">
+                Add a new department to your organization
+                and configure its management details.
+            </p>
+
+        </div>
+
+        <a th:href="@{/member1}"
+           class="btn btn-secondary">
+
+            ← Back to Directory
+
+        </a>
+
+    </header>
+
+    <div class="department-form-layout">
+
+        <!-- Main form -->
+        <section class="card department-form-card"
+                 aria-labelledby="createFormHeading">
+
+            <div class="department-form-heading">
+
+                <div class="department-form-icon"
+                     aria-hidden="true">
+                    +
+                </div>
+
+                <div>
+                    <h2 id="createFormHeading">
+                        Department Information
+                    </h2>
+
+                    <p>
+                        Enter the information required
+                        to register a new department.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="department-form-divider"></div>
+
+            <!-- Success / error messages -->
+            <div id="departmentAlert"
+                 class="department-alert"
+                 role="alert"
+                 aria-live="assertive"
+                 hidden>
+            </div>
+
+            <form id="departmentCreateForm">
+
+                <!-- Department ID -->
+                <div class="form-group">
+
+                    <label class="form-label"
+                           for="departmentId">
+
+                        Department ID
+                        <span class="department-required">*</span>
+
+                    </label>
+
+                    <input
+                            type="number"
+                            id="departmentId"
+                            name="departmentId"
+                            class="form-control"
+                            placeholder="e.g. 290"
+                            min="1"
+                            max="9999"
+                            step="1"
+                            required
+                            inputmode="numeric"
+                            aria-describedby="departmentIdHelp departmentIdError">
+
+                    <p class="department-field-help"
+                       id="departmentIdHelp">
+                        Enter a unique numeric ID.
+                        The database does not generate this automatically.
+                    </p>
+
+                    <p class="department-field-error"
+                       id="departmentIdError"
+                       hidden>
+                    </p>
+
+                </div>
+
+                <!-- Department name -->
+                <div class="form-group">
+
+                    <label class="form-label"
+                           for="departmentName">
+
+                        Department Name
+                        <span class="department-required">*</span>
+
+                    </label>
+
+                    <input
+                            type="text"
+                            id="departmentName"
+                            name="departmentName"
+                            class="form-control"
+                            placeholder="e.g. Cloud Operations"
+                            maxlength="30"
+                            autocomplete="off"
+                            required
+                            aria-describedby="departmentNameHelp departmentNameError">
+
+                    <p class="department-field-help"
+                       id="departmentNameHelp">
+                        Maximum 30 characters.
+                        Choose a clear, descriptive name.
+                    </p>
+
+                    <p class="department-field-error"
+                       id="departmentNameError"
+                       hidden>
+                    </p>
+
+                </div>
+
+                <div class="department-form-grid">
+
+                    <!-- Manager ID -->
+                    <div class="form-group">
+
+                        <label class="form-label"
+                               for="managerId">
+                            Manager ID
+                            <span class="department-optional">
+                                (Optional)
+                            </span>
+                        </label>
+
+                        <input
+                                type="number"
+                                id="managerId"
+                                name="managerId"
+                                class="form-control"
+                                placeholder="e.g. 100"
+                                min="1"
+                                max="999999"
+                                step="1"
+                                inputmode="numeric"
+                                aria-describedby="managerIdHelp managerIdError">
+
+                        <p class="department-field-help"
+                           id="managerIdHelp">
+                            Must reference an existing employee.
+                        </p>
+
+                        <p class="department-field-error"
+                           id="managerIdError"
+                           hidden>
+                        </p>
+
+                    </div>
+
+                    <!-- Location ID -->
+                    <div class="form-group">
+
+                        <label class="form-label"
+                               for="locationId">
+                            Location ID
+                            <span class="department-optional">
+                                (Optional)
+                            </span>
+                        </label>
+
+                        <input
+                                type="number"
+                                id="locationId"
+                                name="locationId"
+                                class="form-control"
+                                placeholder="e.g. 1400"
+                                min="1"
+                                max="9999"
+                                step="1"
+                                inputmode="numeric"
+                                aria-describedby="locationIdHelp locationIdError">
+
+                        <p class="department-field-help"
+                           id="locationIdHelp">
+                            Must reference an existing location.
+                        </p>
+
+                        <p class="department-field-error"
+                           id="locationIdError"
+                           hidden>
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="department-form-divider"></div>
+
+                <!-- Form actions -->
+                <div class="form-actions department-form-actions">
+
+                    <button
+                            type="submit"
+                            id="departmentCreateButton"
+                            class="btn btn-primary">
+
+                        <span id="departmentCreateButtonText">
+                            Create Department
+                        </span>
+
+                        <span
+                                id="departmentCreateSpinner"
+                                class="department-spinner"
+                                aria-hidden="true"
+                                hidden>
+                        </span>
+
+                    </button>
+
+                    <button
+                            type="reset"
+                            class="btn btn-secondary"
+                            id="departmentResetButton">
+                        Clear Form
+                    </button>
+
+                    <a th:href="@{/member1}"
+                       class="btn btn-secondary">
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- Information sidebar -->
+        <aside class="department-form-sidebar">
+
+            <section class="department-info-card">
+
+                <div class="department-info-icon"
+                     aria-hidden="true">
+                    ◈
+                </div>
+
+                <h3>
+                    Create a New Department
+                </h3>
+
+                <p>
+                    Your new department will become
+                    available in the Department Directory
+                    once successfully created.
+                </p>
+
+            </section>
+
+            <section class="department-guidelines-card">
+
+                <h3>
+                    Before You Submit
+                </h3>
+
+                <ul class="department-guidelines">
+
+                    <li>
+                        Use a department ID that
+                        does not already exist.
+                    </li>
+
+                    <li>
+                        Department names must be
+                        meaningful and unique.
+                    </li>
+
+                    <li>
+                        Manager and location IDs
+                        must refer to existing records.
+                    </li>
+
+                    <li>
+                        Manager and location assignments
+                        can be left empty.
+                    </li>
+
+                </ul>
+
+            </section>
+
+            <section class="department-tip-card">
+
+                <h3>
+                    Important Note
+                </h3>
+
+                <p>
+                    Department records are stored in
+                    the existing HR database through
+                    the backend REST API.
+                </p>
+
+                <p>
+                    Please verify the information
+                    before creating a department.
+                </p>
+
+            </section>
+
+        </aside>
+
+    </div>
+
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
 
 </body>
 </html>
