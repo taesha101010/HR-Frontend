@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      th:attr="data-theme=${theme}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>HR | SYSTEM</title>
+
+    <link rel="stylesheet" th:href="@{/css/member5.css}">
+</head>
+
+<body>
+
+<!-- Header and navigation -->
+<header>
+    <div class="bar">
+        <a class="brand" th:href="@{/}">
+            HR <span class="brand-divider">|</span> SYSTEM
+        </a>
+
+        <nav>
+            <a class="btn" th:href="@{/}">Landing Page</a>
+            <a class="btn" th:href="@{/member5}">Ankit Module</a>
+
+            <form method="post" th:action="@{/member5/theme}">
+                <button class="btn">Toggle theme</button>
+            </form>
+        </nav>
+    </div>
+</header>
+
+<!-- Module navigation -->
+<div class="navstrip">
+    <nav class="bar tabs">
+        <a th:href="@{/}">Landing Page</a>
+        <a th:href="@{/member5}" class="active">Jobs List</a>
+        <span>Job Details</span>
+        <span>Assigned Employees</span>
+        <span>Employee Details</span>
+    </nav>
+</div>
+
+<main>
+
+    <!-- Success and error messages -->
+    <div class="alert success"
+         th:if="${success}"
+         th:text="${success}">
+    </div>
+
+    <div class="alert error"
+         th:if="${error}"
+         th:text="${error}">
+    </div>
+
+    <div class="crumb">
+        <a th:href="@{/}">Landing Page</a> /
+        Screen 1: Job Management
+    </div>
+
+    <!-- Page heading -->
+    <div class="heading">
+        <div>
+            <h1>▣ Job Management</h1>
+
+            <p>
+                Master Jobs Table •
+                Total Jobs: <b th:text="${masterTotal}"></b>
+            </p>
+        </div>
+
+        <nav>
+            <a class="btn outline" th:href="@{/}">
+                ← Landing Page
+            </a>
+
+            <a class="btn primary" href="#add">
+                ⊕ Add Job
+            </a>
+        </nav>
+    </div>
+
+    <!-- Search jobs by title -->
+    <form class="search"
+          method="get"
+          th:action="@{/member5}">
+
+        <input type="hidden" name="searchBy" value="jobTitle">
+
+        <label class="grow">
+            Search by Job Title
+
+            <input type="text"
+                   name="keyword"
+                   th:value="${keyword}"
+                   placeholder="Enter job title...">
+        </label>
+
+        <button class="btn primary" type="submit">
+            Search
+        </button>
+
+        <a class="btn outline" th:href="@{/member5}">
+            Reset
+        </a>
+
+    </form>
+
+    <!-- Jobs table -->
+    <section class="panel">
+
+        <div class="scroll">
+            <table>
+
+                <thead>
+                <tr>
+                    <th>S.NO.</th>
+
+                    <th>
+                        <a th:href="@{/member5(
+                                    searchBy=${searchBy},
+                                    keyword=${keyword},
+                                    sort='jobTitle',
+                                    direction=${sort == 'jobTitle' and direction == 'asc' ? 'desc' : 'asc'}
+                                )}">
+                            Job Title ↕
+                        </a>
+                    </th>
+
+                    <th>
+                        <a th:href="@{/member5(
+                                    searchBy=${searchBy},
+                                    keyword=${keyword},
+                                    sort='minSalary',
+                                    direction=${sort == 'minSalary' and direction == 'asc' ? 'desc' : 'asc'}
+                                )}">
+                            Min Salary ↕
+                        </a>
+                    </th>
+
+                    <th>
+                        <a th:href="@{/member5(
+                                    searchBy=${searchBy},
+                                    keyword=${keyword},
+                                    sort='maxSalary',
+                                    direction=${sort == 'maxSalary' and direction == 'asc' ? 'desc' : 'asc'}
+                                )}">
+                            Max Salary ↕
+                        </a>
+                    </th>
+
+                    <th>ASSIGNED</th>
+
+                    <th class="actions-heading"
+                        style="text-align: center;">
+                        ACTIONS
+                    </th>
+                </tr>
+                </thead>
+
+                <tbody>
+
+                <tr th:each="job, s : ${rows}">
+
+                    <td class="accent"
+                        th:text="${offset + s.count}">
+                    </td>
+
+                    <td>
+                        <b th:text="${job.jobTitle}"></b>
+                    </td>
+
+                    <td class="salary"
+                        th:text="${job.minSalary == null
+                                    ? '—'
+                                    : '$' + #numbers.formatDecimal(job.minSalary, 1, 'COMMA', 2, 'POINT')}">
+                    </td>
+
+                    <td class="salary"
+                        th:text="${job.maxSalary == null
+                                    ? '—'
+                                    : '$' + #numbers.formatDecimal(job.maxSalary, 1, 'COMMA', 2, 'POINT')}">
+                    </td>
+
+                    <td>
+                                <span class="badge"
+                                      th:text="|${job.assignedCount} emp|">
+                                </span>
+                    </td>
+
+                    <!-- Centered action buttons -->
+                    <td class="actions-cell"
+                        style="text-align: center;">
+
+                        <div class="action-buttons"
+                             style="display: flex;
+                                            justify-content: center;
+                                            align-items: center;
+                                            gap: 28px;">
+
+                            <a class="btn"
+                               th:href="@{/member5/jobs/{id}(id=${job.jobId})}">
+                                ◉ View Details
+                            </a>
+
+                            <a class="btn edit"
+                               th:href="|#edit-${job.jobId}|">
+                                ✎ Edit Job
+                            </a>
+
+                        </div>
+                    </td>
+
+                </tr>
+
+                <tr th:if="${#lists.isEmpty(rows)}">
+                    <td colspan="6">No jobs found.</td>
+                </tr>
+
+                </tbody>
+
+            </table>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pager">
+
+                <span th:text="|Showing ${start} – ${end} of ${total} records (Page ${page} of ${pages})|">
+                </span>
+
+            <nav>
+
+                    <span class="btn disabled" th:if="${page == 1}">
+                        Previous
+                    </span>
+
+                <a class="btn"
+                   th:if="${page > 1}"
+                   th:href="@{/member5(
+                           searchBy=${searchBy},
+                           sort=${sort},
+                           direction=${direction},
+                           keyword=${keyword},
+                           page=${page - 1}
+                       )}">
+                    Previous
+                </a>
+
+                <a class="btn"
+                   th:each="n : ${#numbers.sequence(1, pages)}"
+                   th:classappend="${n == page ? 'primary' : ''}"
+                   th:href="@{/member5(
+                           searchBy=${searchBy},
+                           sort=${sort},
+                           direction=${direction},
+                           keyword=${keyword},
+                           page=${n}
+                       )}"
+                   th:text="${n}">
+                </a>
+
+                <a class="btn"
+                   th:if="${page < pages}"
+                   th:href="@{/member5(
+                           searchBy=${searchBy},
+                           sort=${sort},
+                           direction=${direction},
+                           keyword=${keyword},
+                           page=${page + 1}
+                       )}">
+                    Next
+                </a>
+
+                <span class="btn disabled" th:if="${page == pages}">
+                        Next
+                    </span>
+
+            </nav>
+        </div>
+
+    </section>
+
+    <!-- Add Job modal -->
+    <section class="overlay" id="add">
+
+        <div class="modal">
+
+            <div class="modalhead">
+                <h2>Add New Job</h2>
+                <a href="#" aria-label="Close">×</a>
+            </div>
+
+            <form method="post" th:action="@{/member5/save}">
+
+                <input type="hidden" name="update" value="false">
+                <input type="hidden" name="detail" value="false">
+
+                <label>
+                    Job ID
+
+                    <input name="jobId"
+                           maxlength="10"
+                           required>
+                </label>
+
+                <label>
+                    Job Title
+
+                    <input name="jobTitle"
+                           type="text"
+                           maxlength="35"
+                           required>
+                </label>
+
+                <label>
+                    Minimum Salary
+
+                    <input name="minSalary"
+                           type="number"
+                           min="0"
+                           max="999999"
+                           step="1">
+                </label>
+
+                <label>
+                    Maximum Salary
+
+                    <input name="maxSalary"
+                           type="number"
+                           min="0"
+                           max="999999"
+                           step="1">
+                </label>
+
+                <div class="formactions">
+                    <a class="btn outline" href="#">Cancel</a>
+                    <button class="btn primary">Save Job</button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </section>
+
+    <!-- Edit Job modal for each job -->
+    <th:block th:each="job : ${rows}">
+
+        <section class="overlay" th:id="|edit-${job.jobId}|">
+
+            <div class="modal">
+
+                <div class="modalhead">
+                    <h2>Update Job</h2>
+                    <a href="#" aria-label="Close">×</a>
+                </div>
+
+                <form method="post" th:action="@{/member5/save}">
+
+                    <input type="hidden" name="update" value="true">
+                    <input type="hidden" name="detail" value="false">
+
+                    <input type="hidden"
+                           name="jobId"
+                           th:value="${job.jobId}">
+
+                    <label>
+                        Job Title
+
+                        <input name="jobTitle"
+                               type="text"
+                               maxlength="35"
+                               required
+                               th:value="${job.jobTitle}">
+                    </label>
+
+                    <label>
+                        Minimum Salary
+
+                        <input name="minSalary"
+                               type="number"
+                               min="0"
+                               max="999999"
+                               step="1"
+                               th:value="${job.minSalary}">
+                    </label>
+
+                    <label>
+                        Maximum Salary
+
+                        <input name="maxSalary"
+                               type="number"
+                               min="0"
+                               max="999999"
+                               step="1"
+                               th:value="${job.maxSalary}">
+                    </label>
+
+                    <div class="formactions">
+                        <a class="btn outline" href="#">Cancel</a>
+                        <button class="btn yellow">Update Job</button>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </th:block>
+
+</main>
+
+<footer>
+    Human Resource Management System •
+    Spring Boot + Thymeleaf + MySQL •
+    Ankit Raj : Jobs → Employees
+</footer>
+
+</body>
+</html>

@@ -56,12 +56,22 @@ body {
     box-shadow: var(--shadow);
 }
 
+/* Application branding */
 .navbar-brand {
-    font-size: 22px;
+    font-size: 23px;
     font-weight: 700;
-    color: #ffffff;
+    color: inherit;
+    letter-spacing: 1px;
     text-decoration: none;
-    letter-spacing: 0.5px;
+}
+
+.brand-divider {
+    color: #ad91ff;
+    margin: 0 5px;
+}
+
+.navbar-brand:hover {
+    text-decoration: none;
 }
 
 .nav-links {
