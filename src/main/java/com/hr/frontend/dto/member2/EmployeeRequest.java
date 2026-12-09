@@ -8,10 +8,10 @@ import java.time.LocalDate;
 // Required on POST; optional on PUT (when provided, must match the URL).
 public record EmployeeRequest(
         @Positive @Digits(integer = 6, fraction = 0) BigDecimal employeeId,
-        @Size(max = 20) String firstName,
-        @NotBlank @Size(max = 25) String lastName,
-        @NotBlank @Size(max = 25) String email,
-        @Size(max = 20) String phoneNumber,
+        @NotBlank(message = "First name is required") @Size(max = 20) @Pattern(regexp = "^[a-zA-Z ]+$", message = "First name must contain only letters") String firstName,
+        @NotBlank @Size(max = 25) @Pattern(regexp = "^[a-zA-Z ]+$", message = "Last name must contain only letters") String lastName,
+        @NotBlank @Size(max = 25) @Email(message = "Enter a valid email address") @Pattern(regexp = "^[a-zA-Z0-9._%+-]+@gmail\\.com$", message = "Email must end with @gmail.com") String email,
+        @NotBlank(message = "Mobile number is required") @Pattern(regexp = "^[0-9]{10}$", message = "Mobile number must contain exactly 10 digits") String phoneNumber,
         @NotNull @PastOrPresent LocalDate hireDate,
         @NotBlank @Size(max = 10) String jobId,
         @Positive @Digits(integer = 6, fraction = 2) BigDecimal salary,
