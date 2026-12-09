@@ -23,11 +23,6 @@
 </h2>
 <div class="details">
 <div>
-<small>Employee ID</small>
-<strong th:text="${employee.employeeId}">
-</strong>
-</div>
-<div>
 <small>Email</small>
 <strong th:text="${employee.email}">
 </strong>
@@ -48,7 +43,8 @@
 </strong>
 </div>
 </div>
-<a class="btn btn-primary" th:href="@{/member3/{id}/edit(id=${employee.employeeId})}">Edit Manager</a>
+<a th:if="${employee.managerId != null}" class="btn btn-primary" th:href="@{/member3/{id}/edit(id=${employee.employeeId})}">Edit Manager</a>
+<a th:if="${employee.managerId == null}" class="btn btn-primary" th:href="@{/member3/{id}/assign(id=${employee.employeeId})}">Assign Manager</a>
 </section>
 <section class="relationship" th:if="${!#lists.isEmpty(reports)}">
 <h2>Associated Employees</h2>
@@ -57,7 +53,6 @@
 <table class="data-table">
 <thead>
 <tr>
-<th>ID</th>
 <th>Name</th>
 <th>Email</th>
 <th>Department</th>
@@ -66,8 +61,6 @@
 </thead>
 <tbody>
 <tr th:each="e : ${reports}">
-<td th:text="${e.employeeId}">
-</td>
 <td th:text="${e.employeeName}">
 </td>
 <td th:text="${e.email}">

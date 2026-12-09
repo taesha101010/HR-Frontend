@@ -29,11 +29,6 @@
 </p>
 <div class="details">
 <div>
-<small>Employee ID</small>
-<strong th:text="${employee.employeeId}">
-</strong>
-</div>
-<div>
 <small>Current manager</small>
 <strong th:text="${employee.managerName ?: 'No manager'}">
 </strong>
@@ -44,7 +39,7 @@
 <label class="form-label" for="managerId">Select reporting manager</label>
 <select class="form-control" id="managerId" name="managerId">
 <option value="" th:selected="${employee.managerId == null}">No manager (remove assignment)</option>
-<option th:each="m : ${managers}" th:value="${m.employeeId}" th:text="${m.employeeName + ' (' + m.employeeId + ')'}" th:selected="${employee.managerId != null and m.employeeId.compareTo(employee.managerId) == 0}">
+<option th:each="m : ${managers}" th:value="${m.employeeId}" th:text="${m.employeeName}" th:selected="${employee.managerId != null and m.employeeId.compareTo(employee.managerId) == 0}">
 </option>
 </select>
 </div>

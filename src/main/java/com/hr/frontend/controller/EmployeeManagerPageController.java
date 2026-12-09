@@ -60,7 +60,9 @@ public class EmployeeManagerPageController {
     @GetMapping("/{id}/edit")
     public String edit(@PathVariable BigDecimal id, Model model, RedirectAttributes flash) {
         try {
-            model.addAttribute("employee", service.getEmployee(id));
+            var employee = service.getEmployee(id);
+            if (employee.managerId() == null) return "redirect:/member3/" + id + "/assign";
+            model.addAttribute("employee", employee);
             model.addAttribute("managers", service.getEligibleManagers(id));
             return "member3/screen3";
         } catch (RestClientException | NoSuchElementException e) {
@@ -79,5 +81,50 @@ public class EmployeeManagerPageController {
             flash.addFlashAttribute("error", message);
         } catch (RestClientException e) { flash.addFlashAttribute("error", "Backend unavailable. Please try again."); }
         return "redirect:/member3/" + id + "/edit";
+    }
+    @GetMapping("/{id}/assign")
+    public String assignPage(@PathVariable BigDecimal id, Model model, RedirectAttributes flash) {
+        try {
+            var employee = service.getEmployee(id);
+            if (employee.managerId() != null) {
+                flash.addFlashAttribute("error", "Employee already has a manager. Use Edit Manager.");
+                return "redirect:/member3/" + id + "/edit";
+            }
+            model.addAttribute("employee", employee);
+            model.addAttribute("managers", service.getEligibleManagers(id));
+            return "member3/screen4";
+        } catch (RestClientException | NoSuchElementException e) {
+            flash.addFlashAttribute("error", "Unable to load manager selection.");
+            return "redirect:/member3";
+        }
+    }
+
+    @PostMapping("/{id}/assign")
+    public String assign(@PathVariable BigDecimal id,
+                         @RequestParam(required=false) BigDecimal managerId,
+                         RedirectAttributes flash) {
+        if (managerId == null) {
+            flash.addFlashAttribute("error", "Please select a reporting manager.");
+            return "redirect:/member3/" + id + "/assign";
+        }
+        try {
+            service.assignManager(id, managerId);
+            flash.addFlashAttribute("success", "Reporting manager assigned successfully.");
+            return "redirect:/member3";
+        } catch (RestClientResponseException e) {
+            String message = "Manager assignment failed (HTTP " + e.getStatusCode().value() + ").";
+            if (e.getStatusCode().value() == 409) {
+                flash.addFlashAttribute("error", "Employee already has a manager. Use Edit Manager.");
+                return "redirect:/member3/" + id + "/edit";
+            }
+            try {
+                var body = e.getResponseBodyAs(EmployeeManagerErrorResponse.class);
+                if (body != null && body.message() != null) message = body.message();
+            } catch (RuntimeException ignored) { }
+            flash.addFlashAttribute("error", message);
+        } catch (RestClientException e) {
+            flash.addFlashAttribute("error", "Backend unavailable. Please try again.");
+        }
+        return "redirect:/member3/" + id + "/assign";
     }
 }
