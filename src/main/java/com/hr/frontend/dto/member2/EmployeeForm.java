@@ -6,13 +6,13 @@ import java.time.LocalDate;
 public class EmployeeForm {
     @Positive @Digits(integer = 6, fraction = 0)
     private BigDecimal employeeId;
-    @Size(max = 20)
+    @NotBlank(message = "First name is required") @Size(max = 20) @Pattern(regexp = "^[a-zA-Z ]+$", message = "First name must contain only letters")
     private String firstName;
-    @NotBlank @Size(max = 25)
+    @NotBlank @Size(max = 25) @Pattern(regexp = "^[a-zA-Z ]+$", message = "Last name must contain only letters")
     private String lastName;
-    @NotBlank @Size(max = 25)
+    @NotBlank @Size(max = 25) @Email(message = "Enter a valid email address") @Pattern(regexp = "^[a-zA-Z0-9._%+-]+@gmail\\.com$", message = "Email must end with @gmail.com")
     private String email;
-    @Size(max = 20)
+    @NotBlank(message = "Mobile number is required") @Pattern(regexp = "^[0-9]{10}$", message = "Mobile number must contain exactly 10 digits")
     private String phoneNumber;
     @NotNull @PastOrPresent @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
     private LocalDate hireDate;
