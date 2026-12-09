@@ -303,6 +303,8 @@
 
                     <input name="jobId"
                            maxlength="10"
+                           pattern="[A-Z][A-Z0-9_]{0,9}"
+                           title="Use uppercase letters, numbers and underscores only."
                            placeholder="e.g. PY_DEV"
                            required>
                 </label>
@@ -313,6 +315,8 @@
                     <input name="jobTitle"
                            type="text"
                            maxlength="35"
+                           pattern="[A-Za-z][A-Za-z0-9 \/\-]{2,34}"
+                           title="Use letters, numbers, spaces, hyphens or slashes."
                            placeholder="e.g. Python Developer"
                            required>
                 </label>
@@ -325,7 +329,8 @@
                            min="0"
                            max="999999"
                            step="1"
-                           placeholder="e.g. 40000">
+                           placeholder="e.g. 40000"
+                           required>
                 </label>
 
                 <label>
@@ -336,7 +341,8 @@
                            min="0"
                            max="999999"
                            step="1"
-                           placeholder="e.g. 90000">
+                           placeholder="e.g. 90000"
+                           required>
                 </label>
 
                 <div class="formactions">
@@ -377,6 +383,8 @@
                         <input name="jobTitle"
                                type="text"
                                maxlength="35"
+                               pattern="[A-Za-z][A-Za-z0-9 \/\-]{2,34}"
+                               title="Use letters, numbers, spaces, hyphens or slashes."
                                required
                                th:value="${job.jobTitle}">
                     </label>
@@ -389,6 +397,7 @@
                                min="0"
                                max="999999"
                                step="1"
+                               required
                                th:value="${job.minSalary}">
                     </label>
 
@@ -400,6 +409,7 @@
                                min="0"
                                max="999999"
                                step="1"
+                               required
                                th:value="${job.maxSalary}">
                     </label>
 

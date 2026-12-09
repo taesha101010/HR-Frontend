@@ -270,6 +270,13 @@ public class JobsEmployeesController {
 
         write(path, body, update, flash);
 
+        // Set success message based on the operation
+        if (flash.getFlashAttributes().containsKey("success")) {
+            flash.addFlashAttribute("success",
+                    update ? "Job updated successfully."
+                            : "Job created successfully.");
+        }
+
         return detail
                 ? "redirect:/member5/jobs/" + jobId
                 : "redirect:/member5";
