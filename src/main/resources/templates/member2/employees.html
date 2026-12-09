@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Employee Management | HR System</title>
+<link rel="stylesheet" th:href="@{/css/style.css}">
+<link rel="stylesheet" th:href="@{/css/member2.css}">
+<script th:src="@{/js/theme.js}" defer></script>
+<script th:src="@{/js/member2-modal.js}" defer></script>
+</head><body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<main class="container m2">
+<div class="m2-breadcrumb"><a th:href="@{/}">Home</a> / Employee management</div>
+<header class="m2-header"><div><p class="m2-eyebrow">KAUSHIK PATIL · MEMBER 2</p><h1 class="page-title">Employee Management</h1><p class="page-subtitle">View employee records and explore career history.</p></div><a class="btn btn-primary" data-m2-open="add" th:href="@{/member2/add}">+ Add Employee</a></header>
+<div id="m2-feedback" role="status" aria-live="polite" hidden></div>
+<div id="m2-list-view" th:attr="data-list-ready=${data != null}">
+<div class="alert alert-success" role="status" th:if="${success != null}" th:text="${success}"></div>
+<div class="alert alert-danger" role="alert" th:if="${error != null}" th:text="${error}"></div>
+<form class="card m2-toolbar" method="get" th:action="@{/member2}">
+ <div class="m2-search"><label class="form-label" for="search">Search employees</label><input class="form-control" id="search" name="search" maxlength="100" placeholder="First name, last name or email" th:value="${search}"></div>
+ <div><label class="form-label" for="size">Rows per page</label><select class="form-control" id="size" name="size"><option th:each="n : ${ {5,10,20,50,100} }" th:value="${n}" th:text="${n}" th:selected="${n == size}"></option></select></div>
+ <input type="hidden" name="page" value="0"><button class="btn btn-primary" type="submit">Search</button><a class="btn btn-secondary" th:href="@{/member2}">Reset</a>
+</form>
+<section th:if="${data != null}">
+<div class="m2-summary"><strong th:text="|${data.totalElements} employees|">Employees</strong><span>Click an employee name to view job history.</span></div>
+<div class="table-container"><table class="data-table m2-table"><thead><tr><th scope="col">Sr. No.</th><th scope="col">Employee</th><th scope="col">Email / Phone</th><th scope="col">Hire date</th><th scope="col">Job title</th><th scope="col">Salary</th><th scope="col">Commission</th><th scope="col">Manager</th><th scope="col">Department</th><th scope="col">Actions</th></tr></thead><tbody>
+<tr th:each="row : ${rows}" th:with="e=${row.employee}">
+<td th:text="${e.srNo}"></td><td><a class="m2-name" th:href="@{/member2/{id}/job-history(id=${row.id})}" th:text="${e.fullName}"></a></td><td><span th:text="${e.email}"></span><small class="m2-muted" th:text="${e.phoneNumber ?: '—'}"></small></td><td th:text="${e.hireDate}"></td><td th:text="${e.jobTitle}"></td><td th:text="${e.salary ?: '—'}"></td><td th:text="${e.commissionPct == null ? '—' : e.commissionPct}"></td><td th:text="${e.managerName ?: '—'}"></td><td th:text="${e.departmentName ?: '—'}"></td><td><div class="m2-actions"><a class="btn btn-secondary" data-m2-open="edit" th:href="@{/member2/{id}/edit(id=${row.id})}">Edit</a><a class="btn btn-secondary" th:href="@{/member2/{id}/job-history(id=${row.id})}">History</a></div></td></tr>
+<tr th:if="${#lists.isEmpty(rows)}"><td colspan="10" class="m2-empty">No employees found on this page.</td></tr>
+</tbody></table></div>
+<nav class="m2-pagination" aria-label="Employee pages"><span th:text="|Page ${data.totalPages == 0 ? 0 : data.page + 1} of ${data.totalPages} · ${data.totalElements} records|"></span><div class="m2-actions"><a class="btn btn-secondary" th:if="${data.page > 0}" th:href="@{/member2(page=${data.page - 1},size=${data.size},search=${search})}">Previous</a><a class="btn btn-secondary" th:if="${data.page + 1 < data.totalPages}" th:href="@{/member2(page=${data.page + 1},size=${data.size},search=${search})}">Next</a></div></nav>
+</section>
+</div>
+<dialog id="m2-employee-dialog" class="m2-dialog" aria-labelledby="m2-dialog-title">
+  <header class="m2-dialog-header">
+    <div><p class="m2-eyebrow">EMPLOYEE MANAGEMENT</p><h2 id="m2-dialog-title">Employee form</h2></div>
+    <button class="m2-dialog-close" type="button" data-m2-close aria-label="Close employee form">&times;</button>
+  </header>
+  <div id="m2-dialog-body" class="m2-dialog-body" aria-live="polite"></div>
+</dialog>
+<div class="form-actions"><a th:href="@{/}" class="btn btn-secondary">Back to Home</a></div>
+
+</main><div th:replace="~{fragments/footer :: footer}"></div>
+</body></html>

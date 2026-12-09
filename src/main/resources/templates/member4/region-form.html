@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Member 4 | HR System</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/member4.css}">
+
+    <script th:src="@{/js/theme.js}" defer></script>
+    <script th:src="@{/js/member4/table-tools.js}" defer></script>
+</head>
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<main class="container">
+
+    <div class="member4-breadcrumb">
+        <a th:href="@{/}">Home</a> /
+        <a th:href="@{/member4/regions}">Regions</a> /
+        <span>Member 4</span>
+    </div>
+
+    <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+    <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+    <header class="page-header">
+        <h1 class="page-title"
+            th:text="${editing} ? 'Edit Region' : 'Add Region'">
+        </h1>
+        <p class="page-subtitle">Enter the region details.</p>
+    </header>
+
+    <section class="card member4-form">
+
+        <form method="post"
+              th:action="${editing}
+                ? @{/member4/regions/{id}/edit(id=${region.regionId})}
+                : @{/member4/regions}">
+
+            <div class="form-group" th:if="${!editing}">
+                <label class="form-label">Region ID</label>
+                <input class="form-control"
+                       type="number"
+                       step="any"
+                       name="regionId"
+                       th:value="${regionId}"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Region Name</label>
+                <input class="form-control"
+                       name="regionName"
+                       maxlength="25"
+                       required
+                       th:value="${editing} ? ${region.regionName} : ${regionName}">
+            </div>
+
+            <div class="form-actions">
+                <button class="btn btn-primary" type="submit">
+                    Save Region
+                </button>
+
+                <a class="btn btn-secondary"
+                   th:href="@{/member4/regions}">
+                    Cancel
+                </a>
+            </div>
+
+        </form>
+
+    </section>
+
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>

@@ -10,6 +10,6 @@ public class HRFrontendApplication {
         SpringApplication.run(
                 HRFrontendApplication.class,
                 args
-        );
+        ); 
     }
 }

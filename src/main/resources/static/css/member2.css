@@ -1,0 +1,70 @@
+/* Member 2 only: inherits the shared dark/light theme. */
+.m2 { width: 96%; max-width: 1500px; }
+.m2 a:not(.btn) { color: var(--accent); }
+.m2-breadcrumb { color: var(--muted); font-size: .86rem; margin-bottom: 22px; }
+.m2-header { display:flex; justify-content:space-between; align-items:center; gap:18px; margin-bottom:24px; flex-wrap:wrap; }
+.m2-header .page-title { margin: 0 0 8px; }
+.m2-eyebrow { color:var(--accent); font-size:.75rem; letter-spacing:.1em; font-weight:700; margin-bottom:10px; }
+.m2-toolbar { display:flex; flex-wrap:wrap; gap:14px; align-items:end; margin-bottom:24px; }
+.m2-search { flex:1 1 250px; }
+.m2 select option { background:#232033; color:#fff; }
+body.light-theme .m2 select option { background:#fff; color:#18141f; }
+.m2-summary,.m2-pagination { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin:18px 0; }
+.m2-summary span,.m2-pagination span,.m2-muted { color:var(--muted); font-size:.85rem; }
+.m2-muted { display:block; margin-top:5px; }
+.m2-table { min-width:1120px; font-size:.87rem; }
+.m2-table th,.m2-table td { padding:12px 13px; }
+.m2-name { font-weight:700; text-decoration:underline; text-underline-offset:3px; }
+.m2-actions,.m2-inline { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.m2-actions .btn { padding:8px 11px; white-space:nowrap; }
+.m2-inline .form-control { width:auto; }
+.m2-empty { text-align:center; padding:24px !important; }
+.m2-form { max-width:960px; }
+.m2-form-grid,.m2-details { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px 24px; margin-top:20px; }
+.m2-form-grid .form-group { margin:0; }
+.m2-field-error { color:#fca5a5; display:block; margin-top:6px; font-size:.8rem; }
+body.light-theme .m2-field-error,body.light-theme .m2 .alert-danger { color:#991b1b; }
+body.light-theme .m2 .alert-success { color:#166534; }
+.m2-details { margin-bottom:22px; }
+.m2-details dt { font-size:.8rem; color:var(--muted); margin-bottom:5px; }
+.m2-details dd { margin:0; overflow-wrap:anywhere; }
+@media(max-width:650px){.m2-form-grid,.m2-details{grid-template-columns:1fr}.m2-toolbar>div{flex:1 1 100%}}
+
+/* Member 2: same-page Add/Edit modal; shared theme and no new dependencies. */
+.m2-dialog {
+    width: min(760px, calc(100% - 28px));
+    max-width: none;
+    max-height: 90vh;
+    max-height: 90dvh;
+    margin: auto;
+    padding: 0;
+    overflow: auto;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: #191720;
+    color: var(--text);
+    color-scheme: dark;
+    box-shadow: 0 24px 90px rgba(0,0,0,.55);
+}
+.m2-dialog::backdrop { background: rgba(0,0,0,.64); backdrop-filter: blur(3px); }
+body.light-theme .m2-dialog { background: #faf8ff; color-scheme: light; box-shadow: 0 24px 90px rgba(36,25,55,.24); }
+body:has(.m2-dialog[open]) { overflow: hidden; }
+.m2-dialog-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 24px; border-bottom: 1px solid var(--border); }
+.m2-dialog-header .m2-eyebrow { margin: 0 0 4px; }
+.m2-dialog-header h2 { font-size: 1.4rem; line-height: 1.3; }
+.m2-dialog-close { flex: 0 0 auto; display: grid; place-items: center; width: 36px; height: 36px; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 9px; cursor: pointer; font-size: 25px; line-height: 1; }
+.m2-dialog-close:hover { background: var(--surface-strong); }
+.m2-dialog-close:focus-visible, .m2-dialog .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.m2-dialog-body { padding: 18px 24px 24px; }
+.m2-dialog .m2-form { padding: 0; border: 0; box-shadow: none; background: transparent; backdrop-filter: none; }
+.m2-dialog .m2-form-grid { gap: 12px 18px; margin-top: 14px; }
+.m2-dialog .form-control { padding: 9px 11px; font-size: .9rem; }
+.m2-dialog .form-actions { justify-content: flex-end; padding-top: 14px; border-top: 1px solid var(--border); margin-top: 18px; }
+.m2-dialog button:disabled, .m2-dialog [aria-disabled="true"] { opacity: .55; cursor: wait; }
+.m2-dialog .alert { padding: 10px 14px; margin-bottom: 12px; }
+.m2-modal-loading { padding: 20px 0; color: var(--muted); }
+#m2-feedback[hidden] { display: none; }
+@media(max-width:650px) {
+    .m2-dialog-header, .m2-dialog-body { padding: 14px 16px; }
+    .m2-dialog .m2-form-grid { grid-template-columns: 1fr; }
+}

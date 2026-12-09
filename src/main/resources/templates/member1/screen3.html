@@ -1,10 +1,429 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Update Department | HR Management</title>
+
+    <!-- Shared application styling -->
+    <link rel="stylesheet"
+          th:href="@{/css/style.css}">
+
+    <!-- Department styling -->
+    <link rel="stylesheet"
+          th:href="@{/css/member1.css}">
+
+    <!-- Shared theme -->
+    <script th:src="@{/js/theme.js}" defer></script>
+
+    <!-- Department functionality -->
+    <script th:src="@{/js/member1.js}" defer></script>
 </head>
-<body>
+
+<body data-member1-page="edit"
+      th:attr="data-department-id=${department.departmentId},
+               data-has-manager=${department.managerName != null},
+               data-has-location=${department.locationName != null}">
+
+<!-- Shared Navbar -->
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<main class="container department-container">
+
+    <!-- Breadcrumb -->
+    <nav class="department-breadcrumb"
+         aria-label="Breadcrumb">
+
+        <a th:href="@{/}">
+            Home
+        </a>
+
+        <span aria-hidden="true">/</span>
+
+        <a th:href="@{/member1}">
+            Departments
+        </a>
+
+        <span aria-hidden="true">/</span>
+
+        <span aria-current="page">
+            Update Department
+        </span>
+
+    </nav>
+
+    <!-- Page Header -->
+    <header class="department-header">
+
+        <div class="department-heading">
+
+            <div class="department-eyebrow">
+                DEPARTMENT MANAGEMENT
+            </div>
+
+            <h1 class="page-title">
+                Update Department
+            </h1>
+
+            <p class="page-subtitle">
+                Review existing department information
+                and make changes to the selected record.
+            </p>
+
+        </div>
+
+        <a th:href="@{/member1}"
+           class="btn btn-secondary">
+            ← Back to Directory
+        </a>
+
+    </header>
+
+    <div class="department-form-layout">
+
+        <!-- Main Editing Form -->
+        <section class="card department-form-card"
+                 aria-labelledby="editFormHeading">
+
+            <div class="department-form-heading">
+
+                <div class="department-form-icon"
+                     aria-hidden="true">
+                    ✎
+                </div>
+
+                <div>
+
+                    <h2 id="editFormHeading">
+                        Edit Department Details
+                    </h2>
+
+                    <p>
+                        Modify the information
+                        associated with this department.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="department-form-divider"></div>
+
+            <!-- Messages -->
+            <div id="departmentAlert"
+                 class="department-alert"
+                 role="alert"
+                 aria-live="assertive"
+                 hidden>
+            </div>
+
+            <!-- Safety notice for existing relationships -->
+            <div class="department-tip-card"
+                 id="departmentEditSafetyNotice"
+                 th:if="${department.managerName != null
+                         or department.locationName != null}"
+                 role="status">
+
+                <h3>Existing Assignments Protected</h3>
+
+                <p>
+                    This department has an existing manager
+                    or location assignment. The current backend
+                    does not return their IDs, which are required
+                    to preserve these relationships during an update.
+                </p>
+
+                <p>
+                    Updates to this department are temporarily
+                    unavailable until the backend response
+                    includes those IDs. No assignments will
+                    be cleared automatically.
+                </p>
+
+            </div>
+
+            <form id="departmentUpdateForm"
+                  th:attr="data-department-id=${department.departmentId}">
+
+                <!-- Department ID -->
+                <div class="form-group">
+
+                    <label for="departmentId"
+                           class="form-label">
+                        Department ID
+                    </label>
+
+                    <input
+                            type="text"
+                            id="departmentId"
+                            class="form-control"
+                            th:value="${department.departmentId}"
+                            readonly
+                            aria-describedby="departmentIdHelp">
+
+                    <p class="department-field-help"
+                       id="departmentIdHelp">
+                        Department IDs are permanent
+                        and cannot be modified.
+                    </p>
+
+                </div>
+
+                <!-- Department Name -->
+                <div class="form-group">
+
+                    <label for="departmentName"
+                           class="form-label">
+
+                        Department Name
+
+                        <span class="department-required">
+                            *
+                        </span>
+
+                    </label>
+
+                    <input
+                            type="text"
+                            id="departmentName"
+                            name="departmentName"
+                            class="form-control"
+                            th:value="${department.departmentName}"
+                            placeholder="Enter department name"
+                            maxlength="30"
+                            autocomplete="off"
+                            required
+                            th:readonly="${department.managerName != null or department.locationName != null}"
+                            aria-describedby="departmentNameHelp departmentNameError">
+
+                    <p class="department-field-help"
+                       id="departmentNameHelp">
+                        A department name must be unique
+                        and cannot exceed 30 characters.
+                    </p>
+
+                    <p class="department-field-error"
+                       id="departmentNameError"
+                       hidden>
+                    </p>
+
+                </div>
+
+                <!-- Existing Relationship Details -->
+                <div class="department-form-grid">
+
+                    <!-- Manager -->
+                    <div class="form-group">
+
+                        <label for="departmentManager"
+                               class="form-label">
+                            Current Manager
+                        </label>
+
+                        <input
+                                type="text"
+                                id="departmentManager"
+                                class="form-control"
+                                th:value="${department.managerName != null
+                                    ? department.managerName
+                                    : 'Not Assigned'}"
+                                readonly>
+
+                        <p class="department-field-help">
+                            Existing assignment shown for reference.
+                        </p>
+
+                    </div>
+
+                    <!-- Location -->
+                    <div class="form-group">
+
+                        <label for="departmentLocation"
+                               class="form-label">
+                            Current Location
+                        </label>
+
+                        <input
+                                type="text"
+                                id="departmentLocation"
+                                class="form-control"
+                                th:value="${department.locationName != null
+                                    ? department.locationName
+                                    : 'Not Assigned'}"
+                                readonly>
+
+                        <p class="department-field-help">
+                            Existing assignment shown for reference.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- Unassigned relationship information -->
+                <div class="department-guidelines-card"
+                     th:if="${department.managerName == null
+                             and department.locationName == null}">
+
+                    <h3>Updating This Department</h3>
+
+                    <p>
+                        This department currently has no manager
+                        or location assignment. You can safely
+                        update its name without changing
+                        any existing relationships.
+                    </p>
+
+                    <p>
+                        Manager and location assignment editing
+                        will be supported once the backend provides
+                        the required relationship IDs.
+                    </p>
+
+                </div>
+
+                <div class="department-form-divider"></div>
+
+                <!-- Form Actions -->
+                <div class="form-actions department-form-actions">
+
+                    <button
+                            type="submit"
+                            id="departmentUpdateButton"
+                            class="btn btn-primary"
+                            th:disabled="${department.managerName != null
+                                         or department.locationName != null}">
+
+                        <span id="departmentUpdateButtonText">
+                            Save Changes
+                        </span>
+
+                        <span
+                                id="departmentUpdateSpinner"
+                                class="department-spinner"
+                                aria-hidden="true"
+                                hidden>
+                        </span>
+
+                    </button>
+
+                    <a th:href="@{/member1}"
+                       class="btn btn-secondary">
+                        Cancel
+                    </a>
+
+                    <a th:href="@{/member1/{id}/employees(
+                            id=${department.departmentId})}"
+                       class="btn btn-secondary">
+                        View Employees
+                    </a>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- Information Sidebar -->
+        <aside class="department-form-sidebar">
+
+            <!-- Summary -->
+            <section class="department-info-card">
+
+                <div class="department-info-icon"
+                     aria-hidden="true">
+                    ◈
+                </div>
+
+                <h3>
+                    Department Overview
+                </h3>
+
+                <p class="department-summary-label">
+                    Department Name
+                </p>
+
+                <p class="department-summary-value"
+                   th:text="${department.departmentName}">
+                    Department Name
+                </p>
+
+                <p class="department-summary-label">
+                    Department ID
+                </p>
+
+                <p class="department-summary-value"
+                   th:text="${department.departmentId}">
+                    60
+                </p>
+
+            </section>
+
+            <!-- Update Guidelines -->
+            <section class="department-guidelines-card">
+
+                <h3>
+                    Update Guidelines
+                </h3>
+
+                <ul class="department-guidelines">
+
+                    <li>
+                        Department IDs cannot be changed.
+                    </li>
+
+                    <li>
+                        Department names must be unique.
+                    </li>
+
+                    <li>
+                        Existing manager and location
+                        assignments must be preserved.
+                    </li>
+
+                    <li>
+                        Changes are saved through the
+                        backend REST API.
+                    </li>
+
+                </ul>
+
+            </section>
+
+            <!-- Employee Navigation -->
+            <section class="department-tip-card">
+
+                <h3>
+                    Looking for Employees?
+                </h3>
+
+                <p>
+                    You can view the employees assigned
+                    to this department from its
+                    employee directory.
+                </p>
+
+                <a th:href="@{/member1/{id}/employees(
+                        id=${department.departmentId})}"
+                   class="btn btn-secondary">
+                    View Department Employees
+                </a>
+
+            </section>
+
+        </aside>
+
+    </div>
+
+</main>
+
+<!-- Shared Footer -->
+<div th:replace="~{fragments/footer :: footer}"></div>
 
 </body>
 </html>

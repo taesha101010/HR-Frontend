@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      th:attr="data-theme=${theme}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>HR | SYSTEM</title>
+
+    <link rel="stylesheet" th:href="@{/css/member5.css}">
+</head>
+
+<body>
+
+<!-- Header and navigation -->
+<header>
+    <div class="bar">
+        <a class="brand" th:href="@{/}">
+            HR <span class="brand-divider">|</span> SYSTEM
+        </a>
+
+        <nav>
+            <a class="btn" th:href="@{/}">Landing Page</a>
+            <a class="btn" th:href="@{/member5}">Ankit Module</a>
+
+            <form method="post" th:action="@{/member5/theme}">
+                <button class="btn">Toggle theme</button>
+            </form>
+        </nav>
+    </div>
+</header>
+
+<!-- Module navigation -->
+<div class="navstrip">
+    <nav class="bar tabs">
+        <a th:href="@{/}">Landing Page</a>
+        <a th:href="@{/member5}">Jobs List</a>
+
+        <a th:href="@{/member5/jobs/{id}(id=${job.jobId})}">
+            Job Details
+        </a>
+
+        <a th:href="@{/member5/jobs/{id}/employees(id=${job.jobId})}">
+            Assigned Employees
+        </a>
+
+        <span class="active">Employee Details</span>
+    </nav>
+</div>
+
+<main>
+
+    <!-- Success and error messages -->
+    <div class="alert success"
+         th:if="${success}"
+         th:text="${success}">
+    </div>
+
+    <div class="alert error"
+         th:if="${error}"
+         th:text="${error}">
+    </div>
+
+    <div class="crumb">
+        <a th:href="@{/}">Landing Page</a> /
+        <a th:href="@{/member5}">Jobs List</a> /
+
+        <a th:href="@{/member5/jobs/{id}(id=${job.jobId})}"
+           th:text="${job.jobTitle}">
+        </a> /
+
+        <a th:href="@{/member5/jobs/{id}/employees(id=${job.jobId})}">
+            Employees
+        </a> /
+
+        Screen 4: Employee Details
+    </div>
+
+    <div class="heading">
+        <h1>▣ Employee Details</h1>
+
+        <a class="btn outline"
+           th:href="@{/member5/jobs/{id}/employees(id=${job.jobId})}">
+            ← Back to Employees
+        </a>
+    </div>
+
+    <!-- Selected employee information -->
+    <section class="panel">
+
+        <div class="cardhead">
+            <div>
+                <h2 th:text="|${employee.firstName ?: ''} ${employee.lastName}|">
+                </h2>
+
+                <p th:text="${employee.departmentName ?: '—'}"></p>
+            </div>
+
+            <span class="badge" th:text="${job.jobTitle}"></span>
+        </div>
+
+        <div class="fields">
+
+            <div class="field">
+                <small>FIRST NAME</small>
+                <strong th:text="${employee.firstName ?: '—'}"></strong>
+            </div>
+
+            <div class="field">
+                <small>LAST NAME</small>
+                <strong th:text="${employee.lastName ?: '—'}"></strong>
+            </div>
+
+            <div class="field">
+                <small>EMAIL</small>
+                <strong th:text="${employee.email ?: '—'}"></strong>
+            </div>
+
+            <div class="field">
+                <small>PHONE NUMBER</small>
+                <strong th:text="${employee.phoneNumber ?: '—'}"></strong>
+            </div>
+
+            <div class="field">
+                <small>HIRE DATE</small>
+                <strong th:text="${employee.hireDate ?: '—'}"></strong>
+            </div>
+
+            <div class="field">
+                <small>CURRENT SALARY</small>
+
+                <strong class="salary"
+                        th:text="${employee.salary == null
+                                ? '—'
+                                : '$' + #numbers.formatDecimal(employee.salary, 1, 'COMMA', 2, 'POINT')}">
+                </strong>
+            </div>
+
+            <div class="field">
+                <small>CURRENT JOB</small>
+                <strong th:text="${employee.jobTitle ?: '—'}"></strong>
+            </div>
+
+            <div class="field">
+                <small>DEPARTMENT</small>
+                <strong th:text="${employee.departmentName ?: '—'}"></strong>
+            </div>
+
+        </div>
+
+        <div class="cardfoot">
+
+            <a class="btn outline"
+               th:href="@{/member5/jobs/{id}/employees(id=${job.jobId})}">
+                ← Back to Employees
+            </a>
+
+            <a class="btn yellow" href="#assign">
+                ⇆ Update Job Assignment
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- Update Job Assignment modal -->
+    <section class="overlay" id="assign">
+
+        <div class="modal">
+
+            <div class="modalhead">
+                <h2>Update Job Assignment</h2>
+                <a href="#" aria-label="Close">×</a>
+            </div>
+
+            <form method="post" th:action="@{/member5/assign}">
+
+                <input type="hidden"
+                       name="sourceJob"
+                       th:value="${job.jobId}">
+
+                <input type="hidden" name="detail" value="true">
+
+                <input type="hidden"
+                       name="employeeId"
+                       th:value="${employee.employeeId}">
+
+                <label>
+                    Target Job
+
+                    <select name="jobId" required>
+
+                        <option th:each="j : ${allJobs}"
+                                th:value="${j.jobId}"
+                                th:text="|${j.jobTitle} (${j.minSalary} – ${j.maxSalary})|"
+                                th:selected="${j.jobId == job.jobId}">
+                        </option>
+
+                    </select>
+                </label>
+
+                <label>
+                    New Salary (optional)
+
+                    <input type="number"
+                           name="salary"
+                           min="0"
+                           max="999999.99"
+                           step="0.01">
+                </label>
+
+                <p>
+                    Leave blank to retain current salary.
+                    Backend validates the target job salary range.
+                </p>
+
+                <div class="formactions">
+                    <a class="btn outline" href="#">Cancel</a>
+
+                    <button class="btn primary">
+                        Save Assignment
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    Human Resource Management System •
+    Spring Boot + Thymeleaf + MySQL •
+    Ankit Raj : Jobs → Employees
+</footer>
+
+</body>
+</html>
