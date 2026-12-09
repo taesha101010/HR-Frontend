@@ -201,10 +201,13 @@
                             th:readonly="${department.managerName != null or department.locationName != null}"
                             aria-describedby="departmentNameHelp departmentNameError">
 
+
                     <p class="department-field-help"
                        id="departmentNameHelp">
                         A department name must be unique
                         and cannot exceed 30 characters.
+                        pattern="[A-Za-z ]+"
+                        title="Only letters and spaces are allowed"
                     </p>
 
                     <p class="department-field-error"

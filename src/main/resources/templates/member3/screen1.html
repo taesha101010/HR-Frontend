@@ -41,7 +41,6 @@
 <table class="data-table">
 <thead>
 <tr>
-<th>ID</th>
 <th>Employee Name</th>
 <th>Email</th>
 <th>Department</th>
@@ -52,8 +51,6 @@
 </thead>
 <tbody>
 <tr th:each="e : ${data.content}">
-<td th:text="${e.employeeId}">
-</td>
 <td>
 <a class="employee-link" th:href="@{/member3/{id}(id=${e.employeeId})}" th:text="${e.employeeName}">
 </a>
@@ -71,12 +68,13 @@
 <td>
 <div class="actions">
 <a class="btn btn-secondary" th:href="@{/member3/{id}(id=${e.employeeId})}">View</a>
-<a class="btn btn-primary" th:href="@{/member3/{id}/edit(id=${e.employeeId})}">Edit</a>
+<a th:if="${e.managerId != null}" class="btn btn-primary" th:href="@{/member3/{id}/edit(id=${e.employeeId})}">Edit</a>
+<a th:if="${e.managerId == null}" class="btn btn-primary" th:href="@{/member3/{id}/assign(id=${e.employeeId})}">Assign Manager</a>
 </div>
 </td>
 </tr>
 <tr th:if="${#lists.isEmpty(data.content)}">
-<td colspan="7">No employees found.</td>
+<td colspan="6">No employees found.</td>
 </tr>
 </tbody>
 </table>

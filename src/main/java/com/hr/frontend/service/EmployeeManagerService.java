@@ -40,4 +40,9 @@ public class EmployeeManagerService {
     public void updateManager(BigDecimal id, BigDecimal managerId) {
         client.put().uri("/api/employee/{id}/manager", id).body(new EmployeeManagerRequest(managerId)).retrieve().toBodilessEntity();
     }
+    public void assignManager(BigDecimal id, BigDecimal managerId) {
+        client.post().uri("/api/employee/{id}/manager", id)
+                .body(new EmployeeManagerRequest(managerId))
+                .retrieve().toBodilessEntity();
+    }
 }
