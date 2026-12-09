@@ -1,16 +1,16 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Member 4 | HR System</title>
-<link rel="stylesheet" th:href="@{/css/style.css}"><link rel="stylesheet" th:href="@{/css/member4.css}">
-<script th:src="@{/js/theme.js}" defer></script><script th:src="@{/js/member4/table-tools.js}" defer></script>
-</head><body><div th:replace="~{fragments/navbar :: navbar}"></div><main class="container">
-<div class="member4-breadcrumb"><a th:href="@{/}">Home</a> / <a th:href="@{/member4/regions}">Regions</a> / <span>Member 4</span></div>
-<div th:if="${success}" class="alert alert-success" th:text="${success}"></div><div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
-<header class="page-header"><h1 class="page-title" th:text="${region.regionName}">Region</h1><p class="page-subtitle">Region overview and workforce distribution.</p></header>
-<div class="member4-stats"><div class="member4-stat"><strong th:text="${hierarchy.totalCountries}">0</strong><span>Total countries</span></div><div class="member4-stat"><strong th:text="${hierarchy.totalLocations}">0</strong><span>Total locations</span></div><div class="member4-stat"><strong th:text="${employeeCount}">0</strong><span>Total employees</span></div></div>
-<section class="card"><div class="member4-toolbar"><div><h2>Region overview</h2><p class="member4-note">Region ID: <span th:text="${region.regionId}"></span></p></div><div class="member4-actions"><a class="btn btn-primary" th:href="@{/member4/regions/{id}/edit(id=${region.regionId})}">Edit Region</a><a class="btn btn-secondary" th:href="@{/member4/regions}">All Regions</a></div></div>
-<div class="member4-actions"><a class="btn btn-primary" th:href="@{/member4/regions/{id}/countries(id=${region.regionId})}">View Countries & Employees</a><a class="btn btn-secondary" th:href="@{/member4/regions/{id}/locations(id=${region.regionId})}">View Locations & Employees</a></div></section>
-<section class="card member4-section"><h2>Countries in this region</h2><div class="table-container"><table class="data-table"><thead><tr><th>Country ID</th><th>Country Name</th><th>Locations</th></tr></thead><tbody><tr th:each="c : ${hierarchy.countries}"><td th:text="${c.countryId}"></td><td th:text="${c.countryName}"></td><td th:text="${c.locations == null ? 0 : #lists.size(c.locations)}"></td></tr><tr th:if="${#lists.isEmpty(hierarchy.countries)}"><td colspan="3">No countries found.</td></tr></tbody></table></div></section>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Regional Employees | HR System</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"><link rel="stylesheet" th:href="@{/css/member4.css}"><script th:src="@{/js/theme.js}" defer></script><script th:src="@{/js/member4/back-navigation.js}" defer></script><script th:src="@{/js/member4/employees.js}" defer></script></head>
+<body><div th:replace="~{fragments/navbar :: navbar}"></div><main class="container member4-page m4-page" th:attr="data-region-id=${regionId}">
+    <div class="m4-breadcrumb"><a th:href="@{/}">Home</a><span>/</span><a th:href="@{/member4/regions}">Regions</a><span>/</span><span id="regionBreadcrumb">Employees</span></div>
+    <header class="m4-hero m4-directory-hero"><div><span class="m4-eyebrow">REGIONAL PEOPLE DIRECTORY</span><h1 class="page-title" id="directoryTitle">Regional Employees</h1><p class="page-subtitle">Browse every employee returned for this region. Narrow the list by employee name, country or location.</p></div><a class="btn btn-outline" th:href="@{/member4/regions}">← All Regions</a></header>
+    <section class="m4-stat-grid"><article class="card m4-stat-card"><span class="m4-stat-icon">♙</span><div><small>Total employees</small><strong id="employeeTotal">—</strong></div></article><article class="card m4-stat-card"><span class="m4-stat-icon">◎</span><div><small>Countries represented</small><strong id="countryTotal">—</strong></div></article><article class="card m4-stat-card"><span class="m4-stat-icon">⌖</span><div><small>Locations represented</small><strong id="locationTotal">—</strong></div></article></section>
+    <section class="card m4-panel m4-directory-panel"><div class="m4-panel-head"><div><h2>Employee directory</h2><p>Search by name or combine the country and location filters.</p></div><span class="m4-count" id="employeeCountBadge">Loading…</span></div>
+        <div class="m4-directory-filters"><div class="m4-searchbox m4-employee-search"><span aria-hidden="true">⌕</span><input id="employeeSearch" class="form-control" type="search" placeholder="Search employee name…" autocomplete="off"></div>
+            <label class="m4-filter"><span>Country</span><select id="countryFilter" class="form-control"><option value="">All countries</option></select></label>
+            <label class="m4-filter"><span>Location</span><select id="locationFilter" class="form-control"><option value="">All locations</option></select></label></div>
+        <div class="m4-table-wrap"><table class="m4-table m4-employee-table" id="employeesTable"><thead><tr><th>Employee</th><th>Email</th><th>Phone</th><th>Country</th><th>Location</th><th>Department</th><th>Job Title</th><th>Hire Date</th></tr></thead><tbody id="employeesBody"><tr><td colspan="8" class="m4-state"><span class="m4-spinner"></span> Loading employees…</td></tr></tbody></table></div>
+        <div class="m4-table-footer"><span id="employeesResultCount" class="m4-muted"></span><div class="m4-pagination" id="employeesPagination"></div></div></section>
+    <p class="m4-data-note">Employee results reflect employees linked to a department and location in the backend's regional employee query.</p>
 </main><div th:replace="~{fragments/footer :: footer}"></div></body></html>

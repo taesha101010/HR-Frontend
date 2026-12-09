@@ -1,17 +1,19 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Member 4 | HR System</title>
-<link rel="stylesheet" th:href="@{/css/style.css}"><link rel="stylesheet" th:href="@{/css/member4.css}">
-<script th:src="@{/js/theme.js}" defer></script><script th:src="@{/js/member4/table-tools.js}" defer></script>
-</head><body><div th:replace="~{fragments/navbar :: navbar}"></div><main class="container">
-<div class="member4-breadcrumb"><a th:href="@{/}">Home</a> / <a th:href="@{/member4/regions}">Regions</a> / <span>Member 4</span></div>
-<div th:if="${success}" class="alert alert-success" th:text="${success}"></div><div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
-<header class="page-header"><h1 class="page-title">Region Management</h1><p class="page-subtitle">Manage regions and explore their countries, locations and employees.</p></header>
-<section class="card"><div class="member4-toolbar"><h2>All Regions</h2><a class="btn btn-primary" th:href="@{/member4/regions/add}">+ Add Region</a></div>
-<div class="form-group"><label class="form-label" for="regionSearch">Search regions</label><input id="regionSearch" class="form-control" data-table-search="regionTable" placeholder="Search by ID or region name"></div>
-<div class="table-container"><table class="data-table" id="regionTable"><thead><tr><th>Region ID</th><th>Region Name</th><th>Actions</th></tr></thead><tbody>
-<tr th:each="r : ${regions}" data-row><td th:text="${r.regionId}"></td><td th:text="${r.regionName}"></td><td><div class="member4-actions"><a class="btn btn-secondary" th:href="@{/member4/regions/{id}(id=${r.regionId})}">View</a><a class="btn btn-primary" th:href="@{/member4/regions/{id}/edit(id=${r.regionId})}">Edit</a></div></td></tr>
-<tr th:if="${#lists.isEmpty(regions)}"><td colspan="3">No regions found.</td></tr></tbody></table></div><p class="member4-note" data-count="regionTable"></p><div class="member4-pagination" data-pagination="regionTable"></div></section>
-</main><div th:replace="~{fragments/footer :: footer}"></div></body></html>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Region Management | HR System</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"><link rel="stylesheet" th:href="@{/css/member4.css}">
+    <script th:src="@{/js/theme.js}" defer></script><script th:src="@{/js/member4/back-navigation.js}" defer></script><script th:src="@{/js/member4/regions.js}" defer></script>
+</head>
+<body><div th:replace="~{fragments/navbar :: navbar}"></div>
+<main class="container member4-page m4-page">
+    <div class="m4-breadcrumb"><a th:href="@{/}">Home</a><span>/</span><span>Region Management</span></div>
+    <div th:if="${success}" class="alert alert-success" th:text="${success}"></div><div th:if="${warning}" class="alert alert-warning" th:text="${warning}"></div><div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+    <header class="m4-hero"><div><span class="m4-eyebrow">PEOPLE &amp; ORGANIZATION</span><h1 class="page-title">Region Management</h1><p class="page-subtitle">Manage your regions and explore the people working across each one.</p></div><a class="btn btn-primary" th:href="@{/member4/regions/add}"><span>＋</span> Add Region</a></header>
+    <section class="card m4-panel">
+        <div class="m4-panel-head"><div><h2>All Regions</h2><p>Choose a region to view its employee directory or update its structure.</p></div><span class="m4-count" id="regionCount">Loading…</span></div>
+        <div class="m4-toolbar"><div class="m4-searchbox"><span aria-hidden="true">⌕</span><input id="regionSearch" type="search" class="form-control" placeholder="Search region name…" aria-label="Search regions"></div><label class="m4-filter m4-region-filter"><span>Filter region</span><select id="regionFilter" class="form-control"><option value="">All regions</option></select></label></div>
+        <div class="m4-table-wrap"><table class="m4-table" id="regionsTable"><thead><tr><th>Region</th><th>Countries</th><th>Locations</th><th>Employees</th><th class="m4-actions-head">Actions</th></tr></thead><tbody id="regionsBody"><tr><td colspan="5" class="m4-state"><span class="m4-spinner"></span> Loading regions…</td></tr></tbody></table></div>
+        <div class="m4-table-footer"><span id="regionsResultCount" class="m4-muted"></span><div class="m4-pagination" id="regionsPagination"></div></div>
+    </section></main><div th:replace="~{fragments/footer :: footer}"></div></body></html>
