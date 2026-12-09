@@ -1131,3 +1131,227 @@ body.light-theme .department-field-error {
         scroll-behavior: auto !important;
     }
 }
+
+
+/* ====================================================
+   DEPARTMENT MODULE — INTERACTIVE LIQUID GLASS
+   ==================================================== */
+
+/* Two summary cards instead of three */
+
+.department-stats,
+.department-employee-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Glass material and movement */
+
+.department-stat-card,
+.department-form-card,
+.department-directory,
+.department-details-panel,
+.department-info-card,
+.department-guidelines-card,
+.department-tip-card,
+.department-help-card {
+    position: relative;
+    isolation: isolate;
+
+    background: rgba(255, 255, 255, 0.055);
+
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+
+    box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.16),
+            0 12px 35px rgba(0, 0, 0, 0.16);
+
+    transition:
+            transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+            border-color 0.35s ease,
+            box-shadow 0.4s ease,
+            background-color 0.4s ease;
+}
+
+/* The highlight travels across each glass panel */
+
+.department-stat-card::before,
+.department-form-card::before,
+.department-details-panel::before,
+.department-info-card::before,
+.department-guidelines-card::before,
+.department-tip-card::before,
+.department-help-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: -1;
+
+    background: linear-gradient(
+            115deg,
+            transparent 10%,
+            rgba(255, 255, 255, 0.09) 35%,
+            rgba(168, 85, 247, 0.12) 50%,
+            transparent 75%
+    );
+
+    background-size: 220% 100%;
+    background-position: 100% center;
+    opacity: 0;
+
+    transition:
+            background-position 0.65s ease,
+            opacity 0.35s ease;
+}
+
+/* Hover: lift and illuminate */
+
+.department-stat-card:hover,
+.department-form-card:hover,
+.department-details-panel:hover,
+.department-info-card:hover,
+.department-guidelines-card:hover,
+.department-tip-card:hover,
+.department-help-card:hover {
+    transform: translateY(-4px);
+
+    border-color: rgba(192, 132, 252, 0.42);
+
+    box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.25),
+            0 16px 42px rgba(0, 0, 0, 0.22),
+            0 0 28px rgba(168, 85, 247, 0.10);
+}
+
+.department-stat-card:hover::before,
+.department-form-card:hover::before,
+.department-details-panel:hover::before,
+.department-info-card:hover::before,
+.department-guidelines-card:hover::before,
+.department-tip-card:hover::before,
+.department-help-card:hover::before {
+    background-position: 0% center;
+    opacity: 1;
+}
+
+/* Inputs: polished glass with an active glow */
+
+.department-container .form-control {
+    background: rgba(255, 255, 255, 0.055);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    transition:
+            background-color 0.3s ease,
+            border-color 0.3s ease,
+            box-shadow 0.3s ease,
+            transform 0.3s ease;
+}
+
+.department-container .form-control:hover:not(:disabled):not(:read-only) {
+    background: rgba(255, 255, 255, 0.10);
+    border-color: rgba(192, 132, 252, 0.52);
+
+    box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.12),
+            0 0 18px rgba(168, 85, 247, 0.10);
+}
+
+.department-container .form-control:focus {
+    background: rgba(255, 255, 255, 0.11);
+    border-color: #c084fc;
+
+    box-shadow:
+            0 0 0 4px rgba(168, 85, 247, 0.13),
+            0 0 26px rgba(168, 85, 247, 0.15);
+}
+
+/* Table row illumination */
+
+.department-table tbody tr {
+    transition:
+            background-color 0.3s ease,
+            box-shadow 0.3s ease;
+}
+
+.department-table tbody tr:hover {
+    background: rgba(168, 85, 247, 0.11);
+
+    box-shadow:
+            inset 3px 0 0 rgba(192, 132, 252, 0.85),
+            inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+/* Liquid glass button response */
+
+.department-container .btn {
+    transition:
+            transform 0.3s ease,
+            box-shadow 0.3s ease,
+            background-color 0.3s ease;
+}
+
+.department-container .btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(124, 58, 237, 0.25);
+}
+
+.department-container .btn:active:not(:disabled) {
+    transform: translateY(0) scale(0.98);
+}
+
+/* Light theme */
+
+body.light-theme .department-stat-card,
+body.light-theme .department-form-card,
+body.light-theme .department-directory,
+body.light-theme .department-details-panel,
+body.light-theme .department-info-card,
+body.light-theme .department-guidelines-card,
+body.light-theme .department-tip-card,
+body.light-theme .department-help-card {
+    background: rgba(255, 255, 255, 0.48);
+
+    border-color: rgba(255, 255, 255, 0.75);
+
+    box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.9),
+            0 12px 32px rgba(64, 42, 104, 0.09);
+}
+
+body.light-theme .department-container .form-control {
+    background: rgba(255, 255, 255, 0.68);
+    color: #211735;
+}
+
+body.light-theme .department-container .form-control:hover,
+body.light-theme .department-container .form-control:focus {
+    background: rgba(255, 255, 255, 0.9);
+}
+
+/* Responsive cards */
+
+@media (max-width: 600px) {
+    .department-stats,
+    .department-employee-summary {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .department-container *,
+    .department-container *::before,
+    .department-container *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
