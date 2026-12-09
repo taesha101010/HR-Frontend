@@ -1,83 +1,28 @@
-
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Member 4 | HR System</title>
-
-    <link rel="stylesheet" th:href="@{/css/style.css}">
-    <link rel="stylesheet" th:href="@{/css/member4.css}">
-
-    <script th:src="@{/js/theme.js}" defer></script>
-    <script th:src="@{/js/member4/table-tools.js}" defer></script>
-</head>
-<body>
-
-<div th:replace="~{fragments/navbar :: navbar}"></div>
-
-<main class="container">
-
-    <div class="member4-breadcrumb">
-        <a th:href="@{/}">Home</a> /
-        <a th:href="@{/member4/regions}">Regions</a> /
-        <span>Member 4</span>
-    </div>
-
-    <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title th:text="${editing} ? 'Edit Region | HR System' : 'Add Region | HR System'">Region Form</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"><link rel="stylesheet" th:href="@{/css/member4.css}"><script th:src="@{/js/theme.js}" defer></script><script th:src="@{/js/member4/back-navigation.js}" defer></script><script th:src="@{/js/member4/region-form.js}" defer></script></head>
+<body><div th:replace="~{fragments/navbar :: navbar}"></div><main class="container member4-page m4-page">
+    <div class="m4-breadcrumb"><a th:href="@{/}">Home</a><span>/</span><a th:href="@{/member4/regions}">Regions</a><span>/</span><span th:text="${editing} ? 'Edit Region' : 'Add Region'"></span></div>
     <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
-
-    <header class="page-header">
-        <h1 class="page-title"
-            th:text="${editing} ? 'Edit Region' : 'Add Region'">
-        </h1>
-        <p class="page-subtitle">Enter the region details.</p>
-    </header>
-
-    <section class="card member4-form">
-
-        <form method="post"
-              th:action="${editing}
-                ? @{/member4/regions/{id}/edit(id=${region.regionId})}
-                : @{/member4/regions}">
-
-            <div class="form-group" th:if="${!editing}">
-                <label class="form-label">Region ID</label>
-                <input class="form-control"
-                       type="number"
-                       step="any"
-                       name="regionId"
-                       th:value="${regionId}"
-                       required>
+    <header class="m4-hero m4-form-hero"><div><span class="m4-eyebrow">REGION CONFIGURATION</span><h1 class="page-title" th:text="${editing} ? 'Edit Region' : 'Add Region'"></h1><p class="page-subtitle">Country and location details are optional. You can add them now or later.</p></div></header>
+    <form class="m4-form" method="post" th:action="${editing} ? @{/member4/regions/{id}/edit(id=${region.regionId})} : @{/member4/regions}" id="regionForm">
+        <section class="card m4-form-section"><div class="m4-section-heading"><span class="m4-step">01</span><div><h2>Region information</h2><p>Enter the main region details.</p></div></div>
+            <input th:if="${!editing}" type="hidden" name="regionId" th:value="${nextRegionId}">
+            <div class="m4-field"><label for="regionName">Region name <span>*</span></label><input id="regionName" name="regionName" class="form-control" maxlength="25" required placeholder="e.g. Europe" th:value="${editing} ? ${region.regionName} : ${regionName}"><small>Maximum 25 characters.</small></div></section>
+        <section class="card m4-form-section"><div class="m4-section-heading"><span class="m4-step">02</span><div><h2>Countries &amp; locations <em>Optional</em></h2><p>Add as many countries and locations as needed. You can skip this section.</p></div></div>
+            <div id="countryCards" class="m4-country-cards">
+                <div class="m4-country-card" th:each="country,stat : ${existingCountries}" th:attr="data-country-index=${stat.index}">
+                    <div class="m4-country-card-head"><div><span class="m4-card-kicker">EXISTING COUNTRY</span><h3 th:text="${country.countryName}">Country</h3></div><span class="m4-existing-tag">Already saved</span></div>
+                    <input type="hidden" th:name="|countryCode_${stat.index}|" data-country-field="countryCode" th:value="${country.countryId}"><input type="hidden" th:name="|countryName_${stat.index}|" data-country-field="countryName" th:value="${country.countryName}"><input type="hidden" th:name="|existingCountry_${stat.index}|" data-country-field="existingCountry" value="true">
+                    <div class="m4-location-list" th:attr="data-location-list=${stat.index}"><div class="m4-location-entry" th:each="location,locStat : ${country.locations}" th:attr="data-location-index=${locStat.index}"><div class="m4-location-entry-head"><strong th:text="${location.city}">City</strong><span>Existing location</span></div></div></div>
+                    <input type="hidden" th:name="|locationCount_${stat.index}|" th:value="0" class="m4-location-count">
+                    <button type="button" class="m4-add-location" data-add-location>＋ Add location to this country</button>
+                </div>
             </div>
-
-            <div class="form-group">
-                <label class="form-label">Region Name</label>
-                <input class="form-control"
-                       name="regionName"
-                       maxlength="25"
-                       required
-                       th:value="${editing} ? ${region.regionName} : ${regionName}">
-            </div>
-
-            <div class="form-actions">
-                <button class="btn btn-primary" type="submit">
-                    Save Region
-                </button>
-
-                <a class="btn btn-secondary"
-                   th:href="@{/member4/regions}">
-                    Cancel
-                </a>
-            </div>
-
-        </form>
-
-    </section>
-
-</main>
-
-<div th:replace="~{fragments/footer :: footer}"></div>
-
-</body>
-</html>
+            <input type="hidden" id="countryCount" name="countryCount" th:value="${#lists.size(existingCountries)}">
+            <button type="button" class="btn btn-outline m4-add-country" id="addCountryButton">＋ Add another country</button>
+            <p class="m4-form-note">Country Code is required by the existing backend API. Numeric region and location IDs are assigned internally and are not displayed.</p>
+        </section>
+        <div class="m4-form-actions"><a class="btn btn-secondary" th:href="@{/member4/regions}">Cancel</a><button class="btn btn-primary" type="submit" id="saveRegionButton"><span th:text="${editing} ? 'Save Changes' : 'Create Region'"></span></button></div>
+    </form></main><div th:replace="~{fragments/footer :: footer}"></div></body></html>

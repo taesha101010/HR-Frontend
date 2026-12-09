@@ -1,0 +1,21 @@
+document.addEventListener('DOMContentLoaded', () => {
+    const cards=document.getElementById('countryCards'), count=document.getElementById('countryCount'), addCountryButton=document.getElementById('addCountryButton'), form=document.getElementById('regionForm'), save=document.getElementById('saveRegionButton');
+    if(!cards||!count)return;
+    const renumber=()=>{const all=[...cards.querySelectorAll('.m4-country-card')];count.value=all.length;all.forEach((card,i)=>{card.dataset.countryIndex=i;card.querySelectorAll('[data-country-field]').forEach(el=>el.name=`${el.dataset.countryField}_${i}`);const locationCount=card.querySelector('.m4-location-count');if(locationCount){locationCount.name=`locationCount_${i}`;locationCount.value=card.querySelectorAll('.m4-location-form-row').length;}card.querySelectorAll('.m4-location-form-row').forEach((row,j)=>{row.dataset.locationIndex=j;row.querySelectorAll('[data-location-field]').forEach(el=>el.name=`${el.dataset.locationField}_${i}_${j}`);});});};
+    const addLocation=(card)=>{const list=card.querySelector('.m4-location-list');const row=document.createElement('div');row.className='m4-location-form-row';row.innerHTML=`<div class="m4-location-fields"><label>City <input class="form-control" data-location-field="locationCity" maxlength="30" required placeholder="e.g. Pune"></label><label>Street address <input class="form-control" data-location-field="locationStreet" maxlength="40" placeholder="Street address"></label><label>Postal code <input class="form-control" data-location-field="locationPostal" maxlength="12" placeholder="Postal code"></label><label>State / Province <input class="form-control" data-location-field="locationState" maxlength="25" placeholder="State"></label></div><button type="button" class="m4-remove-entry" aria-label="Remove location">×</button>`;list.appendChild(row);row.querySelector('button').onclick=()=>{row.remove();renumber();};renumber();};
+    const addCountry=(existing=false,name='',code='')=>{const card=document.createElement('article');card.className='m4-country-card';card.innerHTML=`<div class="m4-country-card-head"><div><span class="m4-card-kicker">NEW COUNTRY</span><h3>Country details</h3></div><button type="button" class="m4-remove-entry m4-remove-country" aria-label="Remove country">×</button></div><input type="hidden" data-country-field="existingCountry" value="false"><div class="m4-country-fields"><label>Country Code <span>*</span><input class="form-control" data-country-field="countryCode" maxlength="4" required placeholder="e.g. IN" value="${code.replace(/"/g,'&quot;')}"></label><label>Country Name <span>*</span><input class="form-control" data-country-field="countryName" maxlength="60" required placeholder="e.g. India" value="${name.replace(/"/g,'&quot;')}"></label></div><div class="m4-location-list"></div><input type="hidden" class="m4-location-count" value="0"><button type="button" class="m4-add-location">＋ Add location</button>`;cards.appendChild(card);card.querySelector('.m4-remove-country').onclick=()=>{card.remove();renumber();};card.querySelector('.m4-add-location').onclick=()=>addLocation(card);renumber();};
+    cards.querySelectorAll('.m4-country-card').forEach(card=>{card.querySelector('[data-add-location]')?.addEventListener('click',()=>addLocation(card));});
+    addCountryButton.addEventListener('click',()=>addCountry());
+    form.addEventListener('submit',e=>{
+        cards.querySelectorAll('.m4-country-card').forEach(card=>{
+            const code=card.querySelector('[data-country-field=countryCode]')?.value.trim()||'';
+            const name=card.querySelector('[data-country-field=countryName]')?.value.trim()||'';
+            card.querySelectorAll('.m4-location-form-row').forEach(row=>{
+                const values=[...row.querySelectorAll('input')].map(input=>input.value.trim());
+                if(values.every(value=>!value))row.remove();
+            });
+            if(card.querySelector('[data-country-field=existingCountry]')?.value==='false'&&!code&&!name&&card.querySelectorAll('.m4-location-form-row').length===0)card.remove();
+        });
+        renumber();if(!form.reportValidity()){e.preventDefault();return;}save.disabled=true;save.classList.add('is-loading');save.textContent='Saving…';
+    });
+});
