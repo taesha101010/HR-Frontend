@@ -1,4 +1,4 @@
-package com.hr.frontend.dto;
+package com.hr.frontend.dto.member3;
 
 public record EmployeeManagerErrorResponse(
         int status,

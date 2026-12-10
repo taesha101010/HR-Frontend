@@ -1,6 +1,8 @@
 package com.hr.frontend.service;
 
-import com.hr.frontend.dto.*;
+import com.hr.frontend.dto.member3.EmployeeManagerPageResponse;
+import com.hr.frontend.dto.member3.EmployeeManagerRequest;
+import com.hr.frontend.dto.member3.EmployeeManagerResponse;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
 import java.math.BigDecimal;

@@ -1,6 +1,7 @@
 package com.hr.frontend.controller;
 
-import com.hr.frontend.dto.*;
+import com.hr.frontend.dto.member3.EmployeeManagerErrorResponse;
+import com.hr.frontend.dto.member3.EmployeeManagerPageResponse;
 import com.hr.frontend.service.EmployeeManagerService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
